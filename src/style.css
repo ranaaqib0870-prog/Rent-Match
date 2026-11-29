@@ -89,3 +89,10 @@
  .orbit-one{width:76px;height:76px}
  .orbit-two{width:94px;height:94px}
 }
+/* Restore the original crossed hammer-and-wrench logo while keeping the compact hero. */
+.heroart{height:104px}
+.artcircle{font-size:48px;line-height:1}
+@media(max-width:760px){
+ .heroart{height:62px}
+ .artcircle{font-size:34px}
+}
