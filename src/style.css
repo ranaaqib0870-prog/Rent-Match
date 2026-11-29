@@ -13,3 +13,19 @@
  .heroart{height:118px}.artcircle{width:94px;height:94px;font-size:40px}
 }
 @media(max-width:380px){.topright button{padding:7px 8px;font-size:9px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-inline:14px}}
+
+/* Clean pre-authentication landing: application navigation is only shown after sign-in. */
+.auth-shell{min-height:100vh;background:radial-gradient(circle at 50% 15%,#e8f3eb 0,#f5f8f5 48%,#eef4ef 100%);display:flex;flex-direction:column;color:#17382e}
+.auth-top{height:76px;padding:0 clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e4ece6}
+.auth-welcome{width:min(100% - 32px,480px);margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 0 64px}
+.auth-brandmark{width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#176747,#0e4d37);display:grid;place-items:center;color:#fff;font-family:serif;font-size:44px;box-shadow:0 14px 35px #17674730;margin-bottom:15px}
+.auth-kicker{font-size:13px;font-weight:800;letter-spacing:2px;color:#176747;margin:0 0 6px}
+.auth-welcome>h1{font-family:'Noto Nastaliq Urdu',sans-serif;font-size:clamp(25px,5vw,34px);line-height:1.9;margin:0 0 4px;color:#183e30}
+.auth-tagline{font-size:13px;color:#718378;line-height:2;margin:0 0 24px}
+.auth-entry{min-width:190px;min-height:48px;font-size:14px}
+.auth-card{width:100%;max-width:420px;text-align:start;padding:24px;box-shadow:0 18px 55px #173d2b12}
+.auth-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.auth-card-head h2{font-size:20px;margin:0}
+.auth-foot{text-align:center;padding:18px;color:#96a59b;font-size:10px;border-top:1px solid #e4ece6;background:#fff}
+.auth-shell .notice{width:min(100% - 32px,480px);margin:18px auto 0}
+@media(max-width:520px){.auth-top{height:64px;padding:0 14px}.auth-welcome{padding:35px 0 48px}.auth-card{padding:18px}.auth-brandmark{width:66px;height:66px;border-radius:20px;font-size:38px}}
