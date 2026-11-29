@@ -14,19 +14,23 @@ alter table public.provider_verification_documents enable row level security;
 revoke all on public.provider_verification_documents from anon, public;
 grant select, insert, update on public.provider_verification_documents to authenticated;
 
+drop policy if exists provider_verification_read_own_or_admin on public.provider_verification_documents;
 create policy provider_verification_read_own_or_admin
 on public.provider_verification_documents for select to authenticated
 using ((select auth.uid()) = user_id or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
+drop policy if exists provider_verification_insert_own on public.provider_verification_documents;
 create policy provider_verification_insert_own
 on public.provider_verification_documents for insert to authenticated
 with check ((select auth.uid()) = user_id and review_status = 'pending' and reviewed_at is null and reviewed_by is null);
 
+drop policy if exists provider_verification_update_own_pending on public.provider_verification_documents;
 create policy provider_verification_update_own_pending
 on public.provider_verification_documents for update to authenticated
 using ((select auth.uid()) = user_id and review_status = 'pending')
 with check ((select auth.uid()) = user_id and review_status = 'pending' and reviewed_at is null and reviewed_by is null);
 
+drop policy if exists provider_verification_admin_update on public.provider_verification_documents;
 create policy provider_verification_admin_update
 on public.provider_verification_documents for update to authenticated
 using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
@@ -46,6 +50,7 @@ begin
 end;
 $function$;
 revoke all on function public.guard_provider_verification_review() from public, anon, authenticated;
+drop trigger if exists guard_provider_verification_review on public.provider_verification_documents;
 create trigger guard_provider_verification_review
 before update on public.provider_verification_documents
 for each row execute function public.guard_provider_verification_review();
@@ -56,6 +61,7 @@ values ('provider-verification-private','provider-verification-private',false,10
 on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists provider_verification_upload_own on storage.objects;
 create policy provider_verification_upload_own
 on storage.objects for insert to authenticated
 with check (bucket_id = 'provider-verification-private'
@@ -67,6 +73,7 @@ using (bucket_id = 'provider-verification-private'
   and ((storage.foldername(name))[1] = (select auth.uid()::text)
        or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'));
 
+drop policy if exists provider_verification_delete_admin on storage.objects;
 create policy provider_verification_delete_admin
 on storage.objects for delete to authenticated
 using (bucket_id = 'provider-verification-private'
