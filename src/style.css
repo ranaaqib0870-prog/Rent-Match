@@ -69,3 +69,23 @@
 .hero{min-height:260px;padding:28px clamp(22px,7vw,104px);gap:22px;border-bottom:1px solid #ffffff20;background:radial-gradient(ellipse at 78% 42%,#2b805b 0,transparent 34%),linear-gradient(118deg,#103f33 0%,#155b42 58%,#1d704d 100%)}
 .hero>div:first-child{max-width:650px}.hero h1{font-size:clamp(24px,2.8vw,35px);line-height:1.75;margin:8px 0}.hero p{max-width:520px;font-size:13px;line-height:1.8;margin:0 0 15px}.heroart{height:178px}.artcircle{width:132px;height:132px;color:#f4fff7;background:linear-gradient(145deg,#ffffff24,#ffffff0b);border:1px solid #ffffff55;box-shadow:0 18px 48px #061e1533,inset 0 1px 0 #ffffff55;backdrop-filter:blur(8px)}.hero-toolmark{width:82px;height:82px;filter:drop-shadow(0 5px 8px #06271955)}.hero-orbit{position:absolute;border:1px solid #ffffff24;border-radius:50%;pointer-events:none}.orbit-one{width:174px;height:174px}.orbit-two{width:214px;height:214px;border-style:dashed;opacity:.6;transform:rotate(-18deg)}
 @media(max-width:760px){.hero{min-height:0;padding:20px 18px 14px;gap:4px}.hero h1{font-size:clamp(21px,5.5vw,26px);line-height:1.75;margin:6px 0}.hero p{font-size:11px;line-height:1.75;margin-bottom:12px}.heroart{height:92px}.artcircle{width:78px;height:78px}.hero-toolmark{width:50px;height:50px}.orbit-one{width:104px;height:104px}.orbit-two{width:128px;height:128px}}
+
+/* APNA KAAM hero compact pass: remove hero CTA and reduce vertical footprint. */
+.hero{min-height:190px;padding:16px clamp(22px,7vw,104px);gap:12px}
+.hero h1{margin:5px 0;font-size:clamp(23px,2.6vw,33px);line-height:1.6}
+.hero p{margin:0;line-height:1.65;font-size:12px}
+.heroart{height:126px}
+.artcircle{width:104px;height:104px}
+.hero-toolmark{width:66px;height:66px}
+.orbit-one{width:138px;height:138px}
+.orbit-two{width:166px;height:166px}
+@media(max-width:760px){
+ .hero{min-height:0;padding:12px 16px 8px;gap:0}
+ .hero h1{font-size:clamp(20px,5.2vw,24px);line-height:1.55;margin:3px 0}
+ .hero p{font-size:10px;line-height:1.6;margin:0}
+ .heroart{height:62px}
+ .artcircle{width:54px;height:54px}
+ .hero-toolmark{width:34px;height:34px}
+ .orbit-one{width:76px;height:76px}
+ .orbit-two{width:94px;height:94px}
+}
