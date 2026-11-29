@@ -96,3 +96,14 @@
  .heroart{height:62px}
  .artcircle{font-size:34px}
 }
+
+/* Private GPS and live provider location cards */
+.location-panel,.location-card{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #d7e8dc;border-radius:13px;background:#f4f9f5;color:#315c49}
+.location-panel>b,.location-card>b{font-size:13px;color:#174b35}
+.location-panel small,.location-card p{font-size:11px;line-height:1.7;color:#64796c;margin:0;overflow-wrap:anywhere}
+.location-panel a,.location-card a{color:#176747;font-size:12px;font-weight:800;text-decoration:none;overflow-wrap:anywhere}
+.location-panel .formgrid{margin:0}
+.location-panel input{direction:ltr;text-align:left}
+.location-card{margin:10px 0}
+.location-card button{align-self:flex-start}
+@media(max-width:760px){.location-panel,.location-card{padding:12px}.location-panel .formgrid{grid-template-columns:1fr 1fr;gap:8px}}
