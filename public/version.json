@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.29.11",
-  "release": "payment-reference-commission-ledger-provider-payout-admin-verified",
-  "releasedAt": "2026-11-29T07:42:00.000Z",
+  "version": "2026.11.29.12",
+  "release": "admin-cash-and-digital-payment-mode-controls",
+  "releasedAt": "2026-11-29T07:47:00.000Z",
   "forceRefresh": true
 }
