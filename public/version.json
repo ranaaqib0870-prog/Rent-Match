@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.29.24",
-  "release": "installable-pwa-install-share",
-  "releasedAt": "2026-11-29T17:00:00.000Z",
+  "version": "2026.11.29.25",
+  "release": "pwa-controls-layout-fix",
+  "releasedAt": "2026-11-29T17:10:00.000Z",
   "forceRefresh": true
 }
