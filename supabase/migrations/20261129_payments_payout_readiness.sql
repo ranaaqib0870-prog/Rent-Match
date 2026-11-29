@@ -64,7 +64,7 @@ begin
   values
     (new.request_id, v_provider_id, new.service_amount, 0.0500, v_commission,
      coalesce(new.payment_method, 'other'), v_collection_status,
-     case when v_collection_status = 'collected' then pg_catalog.coalesce(new.confirmed_at, pg_catalog.now()) else null end,
+     case when v_collection_status = 'collected' then coalesce(new.confirmed_at, pg_catalog.now()) else null end,
      case when v_collection_status = 'collected' then new.confirmed_by else null end,
      case when v_collection_status = 'collected' then 'Payment verified by administrator; 5% retained by platform' else null end)
   on conflict (request_id) do nothing;
@@ -134,8 +134,8 @@ begin
   if pg_catalog.char_length(pg_catalog.btrim(coalesce(p_account_title,''))) not between 2 and 100 then raise exception 'INVALID_ACCOUNT_TITLE'; end if;
   if pg_catalog.char_length(pg_catalog.btrim(coalesce(p_destination_account,''))) not between 5 and 120 then raise exception 'INVALID_DESTINATION_ACCOUNT'; end if;
 
-  select r.assigned_provider_id, r.status, p.service_amount, p.payment_method
-    into v_provider_id, v_payment_method, v_amount, p_method
+  select r.assigned_provider_id, p.service_amount, p.payment_method
+    into v_provider_id, v_amount, v_payment_method
   from public.service_requests r
   join public.job_payments p on p.request_id = r.id
   where r.id = p_request_id and p.payment_status = 'paid'
