@@ -9,13 +9,12 @@
 <div id="root"><div class="boot" role="status" aria-live="polite">APNA KAAM<br><small>ایپ شروع ہو رہی ہے…</small></div></div>
 <script>
 (function () {
-  var timer = window.setTimeout(function () {
+  window.setTimeout(function () {
     var root = document.getElementById('root');
     if (root && root.querySelector('.boot')) {
       root.innerHTML = '<main dir="rtl" style="min-height:70vh;display:grid;place-items:center;padding:24px;text-align:center;font-family:system-ui,sans-serif"><section><h2>ایپ لوڈ ہونے میں مسئلہ آ رہا ہے</h2><p>انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔</p><button onclick="location.reload()" style="padding:12px 22px;border:0;border-radius:10px;background:#126b4b;color:#fff;font-size:16px">دوبارہ کوشش کریں</button></section></main>';
     }
   }, 15000);
-  window.addEventListener('load', function () { window.clearTimeout(timer); }, { once: true });
 })();
 </script>
 <script type="module" src="/src/main.jsx"></script>
