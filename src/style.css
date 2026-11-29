@@ -63,3 +63,9 @@
 .safetybox small{display:block;flex-basis:100%;color:#6f5a2c;font-size:.82rem}
 .safetybox input{min-width:150px;max-width:100%;flex:1}
 .safetycode{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:9px 14px;border:1px dashed #bd8b24;border-radius:9px;background:#fff;font-size:1.35rem;letter-spacing:.22em;font-weight:800;color:#7a4b00}
+
+
+/* APNA KAAM hero refinement: shorter, balanced layout and custom tools mark. */
+.hero{min-height:260px;padding:28px clamp(22px,7vw,104px);gap:22px;border-bottom:1px solid #ffffff20;background:radial-gradient(ellipse at 78% 42%,#2b805b 0,transparent 34%),linear-gradient(118deg,#103f33 0%,#155b42 58%,#1d704d 100%)}
+.hero>div:first-child{max-width:650px}.hero h1{font-size:clamp(24px,2.8vw,35px);line-height:1.75;margin:8px 0}.hero p{max-width:520px;font-size:13px;line-height:1.8;margin:0 0 15px}.heroart{height:178px}.artcircle{width:132px;height:132px;color:#f4fff7;background:linear-gradient(145deg,#ffffff24,#ffffff0b);border:1px solid #ffffff55;box-shadow:0 18px 48px #061e1533,inset 0 1px 0 #ffffff55;backdrop-filter:blur(8px)}.hero-toolmark{width:82px;height:82px;filter:drop-shadow(0 5px 8px #06271955)}.hero-orbit{position:absolute;border:1px solid #ffffff24;border-radius:50%;pointer-events:none}.orbit-one{width:174px;height:174px}.orbit-two{width:214px;height:214px;border-style:dashed;opacity:.6;transform:rotate(-18deg)}
+@media(max-width:760px){.hero{min-height:0;padding:20px 18px 14px;gap:4px}.hero h1{font-size:clamp(21px,5.5vw,26px);line-height:1.75;margin:6px 0}.hero p{font-size:11px;line-height:1.75;margin-bottom:12px}.heroart{height:92px}.artcircle{width:78px;height:78px}.hero-toolmark{width:50px;height:50px}.orbit-one{width:104px;height:104px}.orbit-two{width:128px;height:128px}}
