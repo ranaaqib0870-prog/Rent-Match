@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.29.19",
-  "release": "private-address-gps-and-live-provider-tracking",
-  "releasedAt": "2026-11-29T15:14:00.000Z",
+  "version": "2026.11.29.20",
+  "release": "gps-live-location-and-manual-map-pin-picker",
+  "releasedAt": "2026-11-29T15:18:00.000Z",
   "forceRefresh": true
 }
