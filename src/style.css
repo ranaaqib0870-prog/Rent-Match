@@ -19,3 +19,27 @@
   .topright{flex-wrap:nowrap}
   .nav{padding-left:clamp(18px,5vw,72px);padding-right:clamp(18px,5vw,72px)}
 }
+
+
+/* APNA KAAM customer/provider safety center */
+.safety-center{display:grid;gap:18px}
+.safety-center h2,.safety-center h3{color:#164f39}
+.safety-center .safety-privacy{background:#f0f8f3;border-color:#cce4d4}
+.safety-center .safety-privacy p,.safety-center .safety-block p{line-height:1.7;color:#587064}
+.safety-kyc,.safety-admin{margin:0}
+.safety-field{display:grid;gap:7px;min-width:0}
+.safety-field input[type=file]{width:100%;max-width:100%;padding:10px;border:1px dashed #9db8a7;border-radius:10px;background:#fff}
+.safety-job{display:grid;gap:12px}
+.safety-block{padding:13px;border:1px solid #dce9e0;border-radius:13px;background:#fbfefc;display:grid;gap:8px}
+.safety-block textarea{width:100%;resize:vertical}
+.safety-block .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.safety-block .actions input{max-width:160px;letter-spacing:2px;text-align:center}
+.safety-block a,.safety-review a{color:#176747;font-weight:800;text-decoration:underline}
+.safety-otp{display:inline-flex;width:max-content;padding:9px 18px;border-radius:10px;background:#e8f5ed;color:#0b633d;font-size:25px;letter-spacing:5px}
+.safety-emergency{border-color:#f0c7c3;background:#fff8f7}
+.safety-success{padding:12px;border-radius:10px;background:#eaf7ef;color:#126b4b;font-weight:800}
+.safety-review{padding:14px;margin:10px 0;border:1px solid #dce7df;border-radius:12px;background:#fff;display:grid;gap:9px}
+.safety-review p{margin:0;overflow-wrap:anywhere}
+.safety-review .actions{display:flex;flex-wrap:wrap;gap:10px}
+.safety-review textarea{width:100%}
+@media(max-width:600px){.safety-block .actions>*{max-width:100%}.safety-otp{font-size:22px}.safety-review .actions{align-items:stretch}.safety-review .actions a{font-size:12px}}
