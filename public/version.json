@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.30.5",
-  "release": "guest-account-only-hide-hero-after-logout",
-  "releasedAt": "2026-11-30T21:30:00.000Z",
+  "version": "2026.11.30.6",
+  "release": "facebook-style-account-login-signup",
+  "releasedAt": "2026-11-30T22:00:00.000Z",
   "forceRefresh": true
 }
