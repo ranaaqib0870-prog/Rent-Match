@@ -131,3 +131,29 @@
  .nav button{min-width:max-content;min-height:48px;padding:10px 13px;font-size:11px}
  .content{padding:18px 12px 36px}
 }
+
+/* Modern APNA KAAM sign-up and sign-in experience */
+.modern-auth-page{width:min(100%,1020px);min-height:620px;margin:12px auto 28px;display:grid;grid-template-columns:.92fr 1.08fr;overflow:hidden;border:1px solid #e1ebe3;border-radius:26px;background:#fff;box-shadow:0 22px 65px #123d2b14}
+.modern-auth-aside{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,58px);background:linear-gradient(145deg,#0c382b 0%,#14583d 52%,#23764f 100%);color:#fff}
+.modern-brand-mark{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:#ffffff1c;border:1px solid #ffffff42;font-family:'Noto Nastaliq Urdu',serif;font-size:36px;margin-bottom:32px}
+.modern-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#b9dfc7}
+.modern-auth-aside h2{position:relative;z-index:1;color:#fff;font-family:'Noto Nastaliq Urdu',sans-serif;font-size:clamp(23px,3vw,31px);line-height:2;margin:15px 0}
+.modern-auth-aside p{position:relative;z-index:1;color:#d9eee0;font-size:13px;line-height:2;max-width:370px;margin:0}
+.modern-benefits{position:relative;z-index:1;display:grid;gap:12px;margin-top:28px}
+.modern-benefits span{font-size:12px;color:#f0fff4}
+.modern-decoration{position:absolute;z-index:-1;width:360px;height:360px;border:1px solid #ffffff16;border-radius:50%;right:-170px;bottom:-150px}
+.modern-decoration:before,.modern-decoration:after{content:"";position:absolute;border:1px solid #ffffff16;border-radius:50%}
+.modern-decoration:before{inset:35px}.modern-decoration:after{inset:75px}
+.modern-decoration i{position:absolute;width:12px;height:12px;border-radius:50%;background:#b4dfc3;box-shadow:0 0 25px #b4dfc388}
+.modern-decoration i:nth-child(1){top:25px;left:75px}.modern-decoration i:nth-child(2){top:115px;right:28px}.modern-decoration i:nth-child(3){bottom:38px;left:80px}
+.modern-auth-main{display:grid;place-items:center;padding:clamp(20px,4vw,48px);background:#fff}
+.modern-auth-main .social-login-card{width:100%;max-width:430px;padding:12px 8px;border:0;border-radius:0;box-shadow:none;gap:12px}
+.modern-auth-main .social-login-card .auth-mark{display:none}
+.modern-auth-main .social-login-card h1{font-size:clamp(24px,3vw,30px)}
+.modern-auth-main .social-login-card .social-button{min-height:48px}
+.modern-auth-main .social-login-card .authform{width:100%;text-align:start}
+.modern-auth-main .social-login-card .authform input{min-height:48px;border-radius:11px}
+.modern-auth-main .social-login-card .tabs{width:100%}
+.content:has(.modern-auth-page){max-width:1080px;padding-top:20px;padding-bottom:24px}
+.content:has(.modern-auth-page) .foot{margin-top:8px}
+@media(max-width:760px){.modern-auth-page{grid-template-columns:1fr;min-height:0;margin:0 auto 20px;border-radius:20px}.modern-auth-aside{padding:22px 22px 20px;min-height:210px}.modern-brand-mark{width:42px;height:42px;border-radius:14px;font-size:27px;margin-bottom:12px}.modern-auth-aside h2{font-size:21px;line-height:1.7;margin:8px 0}.modern-auth-aside p{font-size:11px;line-height:1.8}.modern-benefits{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:14px}.modern-benefits span{font-size:10px}.modern-decoration{width:230px;height:230px;right:-115px;bottom:-120px}.modern-decoration:before{inset:25px}.modern-decoration:after{inset:52px}.modern-auth-main{padding:18px 18px 22px}.modern-auth-main .social-login-card{padding:0;gap:10px}.modern-auth-main .social-login-card .social-button{min-height:46px}.content:has(.modern-auth-page){padding:10px 12px 20px}}
