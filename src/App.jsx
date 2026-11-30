@@ -1,7 +1,7 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
-const db=url&&key?createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const db=url&&key?createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}}):null;
 const APP_VERSION='2026.11.30.15';
 const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
 const initial={title:'',description:'',area:'',budget:'',category_id:'',preferred_at:''};
@@ -33,7 +33,7 @@ export default function App(){
   setJobs(open||[]);
   if(admin){const [{data:pay},{data:apps},{data:ledgerRows},{data:userRows}]=await Promise.all([db.from('job_payments').select('*,service_requests(title,area,assigned_provider_id,customer_id,status)').order('created_at',{ascending:false}).limit(100),db.from('provider_profiles').select('*,profiles(full_name,phone,home_area)').order('created_at',{ascending:false}).limit(100),db.from('job_commission_ledger').select('*').order('payment_confirmed_at',{ascending:false}).limit(200),db.from('profiles').select('id,full_name,phone,home_area').order('created_at',{ascending:false}).limit(200)]);setPayments(pay||[]);setProviderApps(apps||[]);setCommissionRows(ledgerRows||[]);setUsers(userRows||[]);}
  },[session,admin,ur]);
- useEffect(()=>{if(!db)return;let active=true;const{data:{subscription}}=db.auth.onAuthStateChange((event,nextSession)=>{if(!active)return;setSession(nextSession);if(event==='INITIAL_SESSION')setTab(nextSession?'home':'account');if(event==='SIGNED_IN')setTab('home');if(event==='SIGNED_OUT')setTab('account');});return()=>{active=false;subscription.unsubscribe();};},[]);
+ useEffect(()=>{if(!db)return;let active=true,authEventReceived=false;const applySession=(event,nextSession)=>{if(!active)return;authEventReceived=true;setSession(nextSession);if(event==='INITIAL_SESSION')setTab(nextSession?'home':'account');if(event==='SIGNED_IN')setTab('home');if(event==='SIGNED_OUT')setTab('account');};const{data:{subscription}}=db.auth.onAuthStateChange(applySession);db.auth.getSession().then(({data,error})=>{if(!active||authEventReceived)return;if(error){console.warn('[APNA KAAM] Session restore check failed',error);return;}setSession(data.session||null);setTab(data.session?'home':'account');}).catch(error=>console.warn('[APNA KAAM] Session restore failed',error));return()=>{active=false;subscription.unsubscribe();};},[]);
  useEffect(()=>{if(db)db.from('service_categories').select('*').eq('is_active',true).order('sort_order').then(({data})=>setCategories(data||[]));},[]);
  useEffect(()=>{if(provider)setProviderForm({skill_summary:provider.skill_summary||'',service_areas:Array.isArray(provider.service_areas)?provider.service_areas.join(', '):(provider.service_areas||''),experience_years:provider.experience_years||0});},[provider]);
  useEffect(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(setSwRegistration).catch(e=>console.warn('[APNA KAAM] Service worker registration failed',e));},[]);
