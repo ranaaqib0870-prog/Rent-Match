@@ -101,40 +101,33 @@
 .content:has(.social-login-page) .foot{margin-top:12px;padding-top:10px}
 @media(max-width:600px){.social-login-page{min-height:calc(100svh - 92px);padding:4px 4px 10px}.social-login-card{padding:22px 18px 18px;border-radius:17px;gap:9px}.social-login-card .social-button{min-height:49px}.content:has(.social-login-page){padding:5px 12px 10px}.content:has(.social-login-page) .foot{display:none}}
 
-
-/* APNA KAAM light-green visual theme */
-:root{color:#234b39;background:#f1f8f2}
-body,.app{background:#f1f8f2;color:#234b39}
-.top,.nav{background:#f8fcf8;border-color:#dcebdd}
-.logo{color:#286847}
-.logo span{background:#dff0e2;color:#286847}
-.primary{background:#438b60;color:#fff;box-shadow:0 5px 14px #438b6020}
-.primary:hover{background:#34764f}
-.outline{background:#f8fcf8;color:#34764f;border-color:#c7dfcb}
-.ghost{background:#e7f3e8;color:#356c4b}
-.nav button{color:#668371}
-.nav button.selected{background:#dcefe0;color:#286847;box-shadow:inset 0 0 0 1px #c5dfca}
-.content{color:#234b39}
-.panel,.job,.category,.stats div,.empty{background:#fafffa;border-color:#dcebdd;box-shadow:0 7px 22px #285b3910}
-.panel p,.job p{color:#698273}
-.formgrid input,.formgrid select,.formgrid textarea,.authform input,.payrow input,.payrow select{background:#f7fcf7;border-color:#d4e6d6}
-.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus{border-color:#72aa7e;box-shadow:0 0 0 3px #72aa7e20}
-.hero{background:linear-gradient(120deg,#dcefe0,#b9ddc1);color:#244c37}
-.hero h1{color:#244c37}
-.hero p{color:#496d55}
-.hero .eyebrow{color:#4f8a61}
-.artcircle{background:#ffffff70;border-color:#ffffffa8;color:#34764f}
-.float{background:#fafffa;color:#286847}
-.tag,.status.accepted,.status.completed{background:#e2f2e4;color:#34764f}
-.wallet{background:#e4f2e5}
-.wallet strong,.stats b{color:#438b60}
-.notice.good{background:#e0f2e3;color:#286847}
-.foot{border-color:#dcebdd;color:#819987}
-.social-login-page{background:transparent}
-.social-login-card{background:#fafffa;border-color:#d6e9d8;box-shadow:0 14px 38px #285b3912}
-.social-login-card .auth-mark{background:#dcefe0;color:#34764f}
-.social-login-card .eyebrow{color:#528a62}
-.social-login-card h1{color:#244c37}
-.social-button.google-button{background:#f7fcf7;border-color:#cfe2d1;color:#315b40}
-.social-button.facebook-button{background:#1877f2;border-color:#1877f2;color:#fff}
-@media(prefers-color-scheme:dark){:root,body,.app{color:#234b39;background:#f1f8f2}}
+/* Facebook-inspired app structure, retaining the original APNA KAAM forest-green theme */
+.top{height:66px;padding:0 clamp(14px,4vw,54px);background:#fff;box-shadow:0 1px 3px #17382e12;border-bottom:1px solid #e4ece6}
+.logo{gap:11px;font-size:17px}
+.logo-mark{width:40px;height:40px;border-radius:50%;background:#e7f2ea;color:#14553d;display:grid;place-items:center;font-family:'Noto Nastaliq Urdu',serif;font-size:25px}
+.topright{display:flex;align-items:center;gap:8px}
+.header-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:0;border-radius:22px;background:#f0f5f1;color:#315c49;font-size:12px;font-weight:800;white-space:nowrap}
+.header-action:hover{background:#e4eee7}
+.header-action:disabled{opacity:.6;cursor:wait}
+.logout-action{background:#e8f1eb;color:#176747}
+.header-avatar{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#176747;color:white;font-size:11px}
+.nav{top:66px;justify-content:center;gap:0;padding:0 clamp(8px,4vw,54px);min-height:54px;box-shadow:0 1px 2px #17382e0b}
+.nav button{min-width:112px;min-height:54px;padding:12px 17px;border-radius:0;border-bottom:3px solid transparent;color:#64776b;font-size:12px}
+.nav button.selected{background:transparent;color:#176747;border-bottom-color:#176747;box-shadow:none}
+.nav button:hover{background:#f4f7f4}
+.content{max-width:1040px;padding:26px 20px 48px}
+.panel,.job,.category,.stats div{border-radius:14px;box-shadow:0 1px 3px #17382e12}
+.sectionhead{margin-bottom:16px}
+.category{min-height:120px}
+.social-login-card{border-radius:16px;box-shadow:0 2px 10px #17382e12}
+@media(max-width:760px){
+ .top{height:58px;padding:6px 12px}
+ .logo{font-size:14px;gap:7px}
+ .logo-mark{width:34px;height:34px;font-size:21px}
+ .topright{gap:5px}
+ .header-action{min-height:34px;padding:6px 10px;font-size:10px}
+ .header-avatar{width:21px;height:21px}
+ .nav{top:58px;justify-content:flex-start;min-height:48px;padding:0 6px}
+ .nav button{min-width:max-content;min-height:48px;padding:10px 13px;font-size:11px}
+ .content{padding:18px 12px 36px}
+}
