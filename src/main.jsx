@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './style.css';
 
+// Keep React available for any JSX module compiled with the classic runtime.
+globalThis.React = React;
+
 class AppErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
