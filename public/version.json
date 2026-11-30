@@ -1,6 +1,6 @@
 {
-  "version": "2026.11.30.3",
-  "release": "compact-hero-provider-dashboard-force-refresh",
-  "releasedAt": "2026-11-30T20:00:00.000Z",
+  "version": "2026.11.30.4",
+  "release": "guest-feature-hide-clean-hero-compact-header",
+  "releasedAt": "2026-11-30T21:00:00.000Z",
   "forceRefresh": true
 }
