@@ -7,6 +7,7 @@ const fileExt=f=>(f?.name?.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z
 export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fail,load}){
  const [docs,setDocs]=useState(null),[adminDocs,setAdminDocs]=useState([]),[alerts,setAlerts]=useState([]),[customerInputs,setCustomerInputs]=useState({}),[gps,setGps]=useState({}),[otpCodes,setOtpCodes]=useState({}),[otpInputs,setOtpInputs]=useState({}),[live,setLive]=useState({}),[liveLocations,setLiveLocations]=useState({}),[customerLocations,setCustomerLocations]=useState({}),[cnic,setCnic]=useState(''),[files,setFiles]=useState({front:null,back:null,selfie:null}),[reviewNotes,setReviewNotes]=useState({}),[busy,setBusy]=useState(false);
  const watches=useRef({});
+ const heartbeats=useRef({});
  const jobs=(mine||[]).filter(j=>j.customer_id===session?.user?.id||j.assigned_provider_id===session?.user?.id);
  const active=jobs.filter(j=>['accepted','in_progress'].includes(j.status));
  const msg=(a,b)=>t(a,b);
@@ -41,7 +42,7 @@ export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fa
    const byCustomer={};(cl||[]).forEach(x=>byCustomer[x.request_id]=x);setCustomerLocations(byCustomer);
   }
  };
- useEffect(()=>{loadSafety().catch(fail);const timer=setInterval(()=>loadSafety().catch(()=>{}),20000);return()=>{clearInterval(timer);Object.values(watches.current).forEach(id=>navigator.geolocation?.clearWatch(id));watches.current={};};},[session?.user?.id,admin,jobs.map(j=>j.id+':'+j.status).join('|')]);
+ useEffect(()=>{loadSafety().catch(fail);const timer=setInterval(()=>loadSafety().catch(()=>{}),20000);return()=>{clearInterval(timer);Object.entries(watches.current).forEach(([requestId,id])=>{navigator.geolocation?.clearWatch(id);db.from('provider_live_locations').update({sharing_enabled:false,updated_at:new Date().toISOString()}).eq('request_id',requestId).eq('provider_id',session?.user?.id);});Object.values(heartbeats.current).forEach(id=>clearInterval(id));watches.current={};heartbeats.current={};};},[session?.user?.id,admin,jobs.map(j=>j.id+':'+j.status).join('|')]);
  const captureGps=jobId=>{
   if(!navigator.geolocation){fail(new Error(msg('اس ڈیوائس پر GPS دستیاب نہیں۔','GPS is not available on this device.')));return;}
   setGps(p=>({...p,[jobId]:'loading'}));
@@ -70,7 +71,7 @@ export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fa
   try{
    const paths={};
    for(const [key,file] of Object.entries(files)){
-    if(!file.type.startsWith('image/'))throw new Error(msg('صرف تصویر فائل اپ لوڈ کریں۔','Only image files are allowed.'));
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error(msg('صرف JPG، PNG یا WebP تصویر اپ لوڈ کریں۔','Only JPG, PNG or WebP images are allowed.'));
     if(file.size>8*1024*1024)throw new Error(msg('ہر تصویر 8MB سے کم ہونی چاہیے۔','Each image must be smaller than 8 MB.'));
     const path=`${session.user.id}/${key}-${Date.now()}.${fileExt(file)}`;
     const {error}=await db.storage.from('provider-verification-private').upload(path,file,{upsert:false,contentType:file.type});
@@ -96,6 +97,7 @@ export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fa
  const toggleLive=async job=>{
   if(watches.current[job.id]!=null){
    navigator.geolocation.clearWatch(watches.current[job.id]);delete watches.current[job.id];
+   if(heartbeats.current[job.id]){clearInterval(heartbeats.current[job.id]);delete heartbeats.current[job.id];}
    const {error}=await db.from('provider_live_locations').update({sharing_enabled:false,updated_at:new Date().toISOString()}).eq('request_id',job.id);
    if(error)fail(error);else notify(msg('Live Location بند کر دی گئی۔','Live location sharing stopped.'));
    setLive(p=>({...p,[job.id]:false}));return;
@@ -108,7 +110,9 @@ export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fa
    setLive(p=>({...p,[job.id]:true}));
   };
   const id=navigator.geolocation.watchPosition(pos=>start(pos).catch(fail),e=>fail(new Error(e.message||'GPS error')),{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
-  watches.current[job.id]=id;setLive(p=>({...p,[job.id]:true}));
+  watches.current[job.id]=id;
+  heartbeats.current[job.id]=setInterval(()=>navigator.geolocation.getCurrentPosition(pos=>start(pos).catch(fail),()=>{}, {enableHighAccuracy:true,maximumAge:10000,timeout:15000}),15000);
+  setLive(p=>({...p,[job.id]:true}));
   notify(msg('Live Location شیئر ہو رہی ہے۔ کام ختم ہونے پر بند کریں۔','Live location is being shared. Stop it when the job ends.'));
  };
  const generateOtp=async(job,phase)=>{
@@ -131,7 +135,7 @@ export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fa
   const {error}=await db.from('job_safety_alerts').update({status,resolved_at:status==='resolved'?new Date().toISOString():null}).eq('id',alert.id);
   if(error)fail(error);else{notify(msg('SOS ریکارڈ اپ ڈیٹ ہو گیا۔','Safety alert updated.'));await loadSafety();}
  };
- const fileField=(key,label)=><label className="safety-field">{label}<input required type="file" accept="image/*" onChange={e=>setFiles(p=>({...p,[key]:e.target.files?.[0]||null}))}/>{files[key]&&<small>{files[key].name}</small>}</label>;
+ const fileField=(key,label)=><label className="safety-field">{label}<input required type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setFiles(p=>({...p,[key]:e.target.files?.[0]||null}))}/>{files[key]&&<small>{files[key].name}</small>}</label>;
  return <section className="safety-center">
   <div className="sectionhead"><div><span className="eyebrow">{msg('کسٹمر اور پرووائیڈر تحفظ','CUSTOMER & PROVIDER PROTECTION')}</span><h2>{msg('Safety Center','حفاظتی مرکز')}</h2></div><button className="ghost" onClick={()=>loadSafety().catch(fail)}>↻ {msg('ریفریش','Refresh')}</button></div>
   {!session&&<p className="empty">{msg('حفاظتی فیچرز استعمال کرنے کے لیے لاگ اِن کریں۔','Sign in to use safety features.')}</p>}
