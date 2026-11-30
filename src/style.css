@@ -43,3 +43,11 @@
 .safety-review .actions{display:flex;flex-wrap:wrap;gap:10px}
 .safety-review textarea{width:100%}
 @media(max-width:600px){.safety-block .actions>*{max-width:100%}.safety-otp{font-size:22px}.safety-review .actions{align-items:stretch}.safety-review .actions a{font-size:12px}}
+
+/* Hero install and share actions */
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero-install,.hero-share{border:1px solid #ffffff66;border-radius:11px;padding:12px 16px;font-size:13px;font-weight:800;transition:transform .15s ease,background .15s ease}
+.hero-install{background:#fff;color:#14553d}
+.hero-share{background:#ffffff18;color:#fff}
+.hero-install:hover,.hero-share:hover{transform:translateY(-1px)}
+@media(max-width:520px){.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero-actions .primary{grid-column:1/-1}.hero-install,.hero-share{width:100%;padding:11px 8px;font-size:12px}}
