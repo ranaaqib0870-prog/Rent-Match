@@ -200,3 +200,13 @@
 .notification-enable{display:block;width:100%;margin-top:10px;padding:10px;border:1px solid #cfe4d5;border-radius:10px;background:#eaf5ee;color:#176747;font-size:11px;font-weight:800}
 @media(max-width:760px){.notification-bell{width:32px;min-width:32px;height:32px;font-size:15px}.notification-panel{position:fixed;top:64px;inset-inline-end:8px;width:min(360px,calc(100vw - 16px));max-height:calc(100svh - 85px)}.notification-count{top:-4px;right:-4px}}
 @media(max-width:360px){.notification-bell{width:29px;min-width:29px;height:29px}}
+
+ 
+/* Install/share actions placed in the guest sign-up form only */
+.signup-app-actions{width:100%;margin-top:18px;padding-top:15px;border-top:1px solid #e8eee9;text-align:center}
+.signup-app-actions p{margin:0 0 11px;color:#849389;font-size:11px;line-height:1.8}
+.signup-app-actions>div{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.signup-app-actions button{min-height:40px;padding:9px 16px;border:1px solid #d7e5da;border-radius:11px;background:#f3f8f4;color:#176747;font-size:11px;font-weight:800}
+.signup-app-actions .signup-install-button{background:#176747;border-color:#176747;color:#fff}
+.signup-app-actions button:hover{filter:brightness(.97);transform:translateY(-1px)}
+@media(max-width:420px){.signup-app-actions>div{display:grid;grid-template-columns:1fr 1fr}.signup-app-actions button{padding:9px 6px;font-size:10px}}
