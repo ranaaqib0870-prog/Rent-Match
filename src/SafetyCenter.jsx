@@ -128,8 +128,20 @@ export default function SafetyCenter({db,session,provider,mine,admin,t,notify,fa
  const sendSos=async job=>{
   const details=window.prompt(msg('ایمرجنسی کی مختصر تفصیل لکھیں (اختیاری):','Brief emergency details (optional):'),'');
   setBusy(true);
-  try{const {error}=await db.from('job_safety_alerts').insert({request_id:job.id,reporter_id:session.user.id,details:details||null,status:'open'});if(error)throw error;notify(msg('SOS Admin کو بھیج دیا گیا ہے۔ فوری خطرے میں مقامی ایمرجنسی سروس سے بھی رابطہ کریں۔','SOS sent to the app admin. For immediate danger, also contact local emergency services.'));await loadSafety();}
-  catch(e){fail(e)}finally{setBusy(false)}
+  try{
+   let locationNote='';
+   if(navigator.geolocation){
+    const point=await new Promise(resolve=>navigator.geolocation.getCurrentPosition(
+     p=>resolve(`\nGPS: ${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`),
+     ()=>resolve(''),{enableHighAccuracy:true,timeout:7000,maximumAge:15000}
+    ));
+    locationNote=point;
+   }
+   const {error}=await db.from('job_safety_alerts').insert({request_id:job.id,reporter_id:session.user.id,details:[details||'',locationNote].filter(Boolean).join('\n').trim()||null,status:'open'});
+   if(error)throw error;
+   notify(msg('SOS Admin کو بھیج دیا گیا ہے۔ فوری خطرے میں مقامی ایمرجنسی سروس سے بھی رابطہ کریں۔','SOS sent to the app admin. For immediate danger, also contact local emergency services.'));
+   await loadSafety();
+  }catch(e){fail(e)}finally{setBusy(false)}
  };
  const updateAlert=async(alert,status)=>{
   const {error}=await db.from('job_safety_alerts').update({status,resolved_at:status==='resolved'?new Date().toISOString():null}).eq('id',alert.id);
