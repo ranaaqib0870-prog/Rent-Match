@@ -2,12 +2,13 @@ import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
 const db=url&&key?createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-const APP_VERSION='2026.11.30.12';
+const APP_VERSION='2026.11.30.13';
 const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK',{maximumFractionDigits:2});
 const initial={title:'',description:'',area:'',budget:'',category_id:'',preferred_at:''};
 export default function App(){
- const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[categories,setCategories]=useState([]),[jobs,setJobs]=useState([]),[mine,setMine]=useState([]),[provider,setProvider]=useState(null),[wallet,setWallet]=useState(null),[ledger,setLedger]=useState([]),[payments,setPayments]=useState([]),[tab,setTab]=useState('home'),[authMode,setAuthMode]=useState('login'),[lang,setLang]=useState('ur'),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[err,setErr]=useState(''),[form,setForm]=useState(initial),[auth,setAuth]=useState({email:'',password:'',name:''}),[providerForm,setProviderForm]=useState({skill_summary:'',service_areas:'',experience_years:0}),[paymentForms,setPaymentForms]=useState({}),[providerApps,setProviderApps]=useState([]),[commissionRows,setCommissionRows]=useState([]),[users,setUsers]=useState([]);
+ const [session,setSession]=useState(null),[profile,setProfile]=useState(null),[categories,setCategories]=useState([]),[jobs,setJobs]=useState([]),[mine,setMine]=useState([]),[provider,setProvider]=useState(null),[wallet,setWallet]=useState(null),[ledger,setLedger]=useState([]),[payments,setPayments]=useState([]),[tab,setTab]=useState('home'),[authMode,setAuthMode]=useState('login'),[lang,setLang]=useState(()=>{try{return localStorage.getItem('apna-kaam-language')==='en'?'en':'ur'}catch{return 'ur'}}),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[err,setErr]=useState(''),[form,setForm]=useState(initial),[auth,setAuth]=useState({email:'',password:'',name:''}),[providerForm,setProviderForm]=useState({skill_summary:'',service_areas:'',experience_years:0}),[paymentForms,setPaymentForms]=useState({}),[providerApps,setProviderApps]=useState([]),[commissionRows,setCommissionRows]=useState([]),[users,setUsers]=useState([]);
  const ur=lang==='ur',admin=session?.user?.app_metadata?.role==='admin';
+ useEffect(()=>{try{localStorage.setItem('apna-kaam-language',lang)}catch{}},[lang]);
  const t=(a,b)=>ur?a:b;
  const notify=(s)=>{setErr('');setMsg(s)};
  const fail=(e)=>{setMsg('');setErr(e?.message||String(e)||t('کچھ غلط ہو گیا۔','Something went wrong.'))};
