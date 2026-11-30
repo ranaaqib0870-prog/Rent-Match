@@ -68,3 +68,13 @@
 .provider-saved p,.provider-note p{margin:7px 0;color:#64796c;line-height:1.8;font-size:12px;overflow-wrap:anywhere}
 .provider-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 @media(max-width:760px){.hero{min-height:0;padding:20px 18px 14px;gap:6px;grid-template-columns:1fr}.hero h1{font-size:24px;line-height:1.65;margin:5px 0}.hero p{font-size:12px;line-height:1.8}.heroart{height:88px;margin-top:4px}.artcircle{width:76px;height:76px;font-size:35px}.float{font-size:9px;padding:6px 8px}.f1{top:0;right:5%}.f2{bottom:4px;left:5%}.f3{bottom:0;right:5%}.provider-summary{grid-template-columns:1fr 1fr}.provider-summary>div:first-child{grid-column:1/-1}.provider-actions>*{flex:1 1 100%}}
+
+
+/* Guest view: compact header and clean hero */
+.top{min-height:62px;height:62px;padding-top:6px;padding-bottom:6px}
+.logo span{width:34px;height:34px;font-size:21px}
+.hero{min-height:205px;padding-top:18px;padding-bottom:18px}
+.heroart{height:105px}
+.artcircle{width:94px;height:94px;font-size:43px}
+.guest-home-note{max-width:640px;margin:22px auto;padding:20px 22px;border:1px solid #dce9df;border-radius:14px;background:#fff;color:#587064;text-align:center;font-size:13px;line-height:2}
+@media(max-width:760px){.top{min-height:58px;height:58px;padding:7px 14px}.topright{flex:0 1 auto;gap:6px}.topright button{flex:0 0 auto;padding:8px 10px;font-size:10px}.hero{min-height:0;padding:17px 18px 12px;gap:3px}.hero h1{font-size:22px;line-height:1.6;margin:4px 0}.hero p{font-size:11px;line-height:1.7;margin:0}.heroart{height:72px;margin-top:3px}.artcircle{width:66px;height:66px;font-size:31px}.nav{top:58px}}
