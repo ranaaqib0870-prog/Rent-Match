@@ -157,3 +157,27 @@
 .content:has(.modern-auth-page){max-width:1080px;padding-top:20px;padding-bottom:24px}
 .content:has(.modern-auth-page) .foot{margin-top:8px}
 @media(max-width:760px){.modern-auth-page{grid-template-columns:1fr;min-height:0;margin:0 auto 20px;border-radius:20px}.modern-auth-aside{padding:22px 22px 20px;min-height:210px}.modern-brand-mark{width:42px;height:42px;border-radius:14px;font-size:27px;margin-bottom:12px}.modern-auth-aside h2{font-size:21px;line-height:1.7;margin:8px 0}.modern-auth-aside p{font-size:11px;line-height:1.8}.modern-benefits{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:14px}.modern-benefits span{font-size:10px}.modern-decoration{width:230px;height:230px;right:-115px;bottom:-120px}.modern-decoration:before{inset:25px}.modern-decoration:after{inset:52px}.modern-auth-main{padding:18px 18px 22px}.modern-auth-main .social-login-card{padding:0;gap:10px}.modern-auth-main .social-login-card .social-button{min-height:46px}.content:has(.modern-auth-page){padding:10px 12px 20px}}
+
+
+/* Language toggle and compact, stable header/navigation layout */
+.top{height:62px;min-height:62px;flex-wrap:nowrap;gap:12px;position:sticky}
+.topright{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:7px;min-width:0}
+.header-action{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:7px 12px}
+.nav{min-height:46px;padding-top:4px;padding-bottom:4px;gap:3px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+.nav button{min-height:38px;padding:8px 12px;min-width:max-content;font-size:11px}
+@media(max-width:760px){
+ .top{height:auto;min-height:58px;padding:7px 10px;gap:7px;flex-wrap:nowrap}
+ .logo{flex:0 0 auto;font-size:12px;gap:5px;letter-spacing:.5px}
+ .logo-mark{width:30px;height:30px;font-size:19px}
+ .topright{flex:0 1 auto;gap:4px;min-width:0}
+ .header-action{min-height:32px;padding:6px 7px;font-size:9px;gap:4px}
+ .header-avatar{width:18px;height:18px}
+ .nav{position:sticky;top:58px;min-height:42px;display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:3px 7px;gap:2px}
+ .nav button{flex:0 0 auto;width:auto;min-width:max-content;min-height:36px;padding:7px 10px;font-size:10px;white-space:nowrap}
+ .hero{margin:0}
+}
+@media(max-width:360px){
+ .logo b{font-size:10px}
+ .header-action{padding:5px 5px;font-size:8px}
+ .topright{gap:3px}
+}
