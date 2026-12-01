@@ -1,5 +1,9 @@
+import React from 'react';
 import { createClient } from '@supabase/supabase-js';
 import './rent-match.css';
+
+// Compatibility bridge for any legacy JSX/classic-runtime code loaded on this page.
+globalThis.React = React;
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
