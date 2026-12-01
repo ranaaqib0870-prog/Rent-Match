@@ -21,12 +21,10 @@ window.addEventListener('error', (event) => {
 window.addEventListener('unhandledrejection', (event) => {
   if (!window.__rentMatchBootReady) showStartupError(event.reason);
 });
-try {
-  await import('./rent-match.js');
-} catch (error) {
+import('./rent-match.js').catch((error) => {
   console.error('[Rent Match] Module failed to load:', error);
   showStartupError(error);
-}
+});
 setTimeout(() => {
   if (!window.__rentMatchBootReady) {
     showStartupError('Application startup did not finish within 12 seconds. Check the browser console and network connection.');
