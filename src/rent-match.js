@@ -4,7 +4,7 @@ import './rent-match.css';
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = url && anon ? createClient(url, anon, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'apna-kaam-rent-match-embedded' }
 }) : null;
 
 const $ = (s) => document.querySelector(s);
@@ -1035,6 +1035,39 @@ async function start() {
     $('#accountStatus').textContent = 'ایپ چل رہی ہے، لیکن Supabase کی سیٹنگ ابھی درکار ہے۔';
     $('#locationStatus').textContent = 'Supabase سیٹنگ مکمل ہونے کے بعد تلاش شروع ہوگی۔';
     return;
+  }
+
+  // Rent Match runs inside APNA KAAM's same-origin iframe. Never share the
+  // parent's Supabase localStorage key: parallel auth refreshes can lock both
+  // pages and make the entire app appear frozen. The parent sends fresh
+  // sessions through a scoped postMessage bridge instead.
+  if (window.parent !== window) {
+    window.addEventListener('message', async event => {
+      if (event.origin !== window.location.origin || event.source !== window.parent ||
+          event.data?.type !== 'APNA_KAAM_RENT_MATCH_SESSION') return;
+      try {
+        const incoming = event.data.session;
+        if (incoming?.access_token && incoming?.refresh_token) {
+          const { error } = await supabase.auth.setSession({
+            access_token: incoming.access_token,
+            refresh_token: incoming.refresh_token
+          });
+          if (error) throw error;
+        } else {
+          await supabase.auth.signOut({ scope: 'local' });
+        }
+        await refreshUser();
+        if (state.user && state.tab === 'search') await loadListings();
+        if (state.user && state.tab === 'mine') await loadMyListings();
+        if (state.user && state.tab === 'post') await loadPostLimitStatus();
+        if (state.user && state.tab === 'premium') await loadPremium();
+        if (state.admin && state.tab === 'admin') await loadAdmin();
+      } catch (error) {
+        console.warn('[Rent Match] Parent session update failed:', error);
+        notice('لاگ اِن سیشن اپ ڈیٹ نہیں ہو سکا۔ APNA KAAM میں دوبارہ لاگ اِن کریں۔');
+      }
+    });
+    window.parent.postMessage({ type: 'APNA_KAAM_RENT_MATCH_SESSION_REQUEST' }, window.location.origin);
   }
 
   // Subscribe before the initial session check so OAuth redirects are handled
