@@ -210,3 +210,30 @@
 .signup-app-actions .signup-install-button{background:#176747;border-color:#176747;color:#fff}
 .signup-app-actions button:hover{filter:brightness(.97);transform:translateY(-1px)}
 @media(max-width:420px){.signup-app-actions>div{display:grid;grid-template-columns:1fr 1fr}.signup-app-actions button{padding:9px 6px;font-size:10px}}
+
+/* Posts workspace and Rent Match Basic Mode */
+.posts-page{display:grid;gap:16px}
+.posts-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px;background:#edf4ef;border-radius:13px}
+.posts-tabs button{border:0;border-radius:10px;background:transparent;padding:11px 14px;white-space:nowrap;color:#587064;font-size:12px;font-weight:800}
+.posts-tabs button.active{background:#fff;color:#176747;box-shadow:0 2px 8px #17382e12}
+.rent-match-page{display:grid;gap:18px}
+.rent-form-panel{max-width:860px}
+.rent-hint{display:block;color:#819187;font-size:11px;line-height:1.8;margin-top:7px}
+.rent-list-head{margin:8px 0 4px}
+.rent-filters{display:grid;grid-template-columns:1fr minmax(160px,.45fr);gap:10px}
+.rent-filters input,.rent-filters select{width:100%;min-height:44px;border:1px solid #dce7de;border-radius:10px;background:#fff;padding:10px 12px;color:#18382d}
+.rent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rent-card{overflow:hidden;background:#fff;border:1px solid #e2ebe4;border-radius:16px;box-shadow:0 7px 22px #193d2b08;min-width:0}
+.rent-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:170px;background:#edf4ef}
+.rent-photo{display:block;width:100%;height:170px;object-fit:cover;background:#edf4ef}
+.rent-placeholder{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#e8f2eb,#f8fbf8);font-size:56px}
+.rent-card-body{padding:16px;display:grid;gap:7px}
+.rent-card-body h3{margin:2px 0;font-size:16px;color:#204b37}
+.rent-card-body p{margin:0;color:#718378;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.rent-status{width:max-content;border-radius:20px;padding:5px 9px;background:#edf6ef;color:#31724b;font-size:10px;font-weight:800}
+.rent-price{font-size:20px;color:#176747}
+.rent-price small{font-size:10px;color:#718378;font-weight:600}
+.rent-contact{display:flex;gap:8px;margin-top:8px}
+.rent-contact a{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:10px;background:#eaf4ed;color:#176747;font-size:12px;font-weight:800}
+.rent-contact a:last-child{background:#e9f5ee;color:#147448}
+@media(max-width:650px){.rent-grid{grid-template-columns:1fr}.rent-filters{grid-template-columns:1fr}.rent-gallery,.rent-photo{height:145px}.posts-tabs button{padding:10px 11px;font-size:11px}.rent-card-body{padding:14px}}
