@@ -7,7 +7,19 @@
 <title>Rent Match — APNA KAAM</title>
 </head>
 <body>
-<div id="app"></div>
-<script type="module" src="/src/rent-match-boot.js"></script>
+<div id="app"><div style="padding:24px;text-align:center;color:#176346;font-family:system-ui,sans-serif">Rent Match شروع ہو رہی ہے…</div></div>
+<script>
+  // Independent watchdog: this classic script runs even if the ES module
+  // entrypoint fails to download or evaluate.
+  window.__rentMatchBootComplete = false;
+  window.__rentMatchBootReady = function () { window.__rentMatchBootComplete = true; };
+  window.setTimeout(function () {
+    if (window.__rentMatchBootComplete) return;
+    var app = document.getElementById('app');
+    if (!app) return;
+    app.innerHTML = '<section style="max-width:620px;margin:36px auto;padding:24px;background:#fff;border:1px solid #dce7df;border-radius:16px;color:#17352a;font:16px/1.7 system-ui,sans-serif"><h2>Rent Match شروع نہیں ہو سکا</h2><p>ایپ کا JavaScript لوڈ یا شروع نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</p><button onclick="location.reload()" style="background:#126b4b;color:white;border:0;border-radius:9px;padding:11px 16px;font:inherit">دوبارہ کوشش کریں / Reload</button><p><a href="/" style="color:#126b4b">APNA KAAM پر واپس جائیں</a></p></section>';
+  }, 10000);
+</script>
+<script type="module" src="/src/rent-match.js"></script>
 </body>
 </html>
