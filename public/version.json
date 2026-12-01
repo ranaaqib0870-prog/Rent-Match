@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.01.02",
-  "release": "rent-match-auth-isolation-freeze-fix",
-  "releasedAt": "2026-12-01T17:30:00.000Z",
+  "version": "2026.12.01.03",
+  "release": "rent-match-standalone-page",
+  "releasedAt": "2026-12-01T20:55:00.000Z",
   "forceRefresh": true
 }
