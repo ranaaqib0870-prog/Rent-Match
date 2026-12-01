@@ -717,10 +717,12 @@ async function matchWanted(e) {
   e.preventDefault();
   if (!supabase) return notice('Supabase سیٹنگ مکمل نہیں۔');
   const f = new FormData(e.target), area = String(f.get('area') || '').trim();
-  let q = supabase.from('rent_match_listings').select('*').eq('status', 'active')
+  let q = supabase.from('rent_match_listings')
+    .select('id,owner_id,owner_phone:contact_phone,type:property_type,area,rent:monthly_rent,advance:advance_amount,size,description,photo_urls,created_at,latitude,longitude')
+    .eq('status', 'active')
     .ilike('area', `%${area}%`).eq('property_type', f.get('type'))
     .lte('monthly_rent', Number(f.get('rent'))).lte('advance_amount', Number(f.get('advance') || 999999999));
-  const { data, error } = await q.select('id,owner_id,owner_phone:contact_phone,type:property_type,area,rent:monthly_rent,advance:advance_amount,size,description,photo_urls,created_at,latitude,longitude');
+  const { data, error } = await q;
   if (error) return notice(error.message);
   await render(data || [], 'wantedResults');
 }
