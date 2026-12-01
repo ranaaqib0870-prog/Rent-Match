@@ -3,8 +3,11 @@ import './rent-match.css';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const isEmbedded = window.parent !== window;
 const supabase = url && anon ? createClient(url, anon, {
-  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'apna-kaam-rent-match-embedded' }
+  auth: isEmbedded
+    ? { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'apna-kaam-rent-match-embedded' }
+    : { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
 }) : null;
 
 const $ = (s) => document.querySelector(s);
@@ -195,7 +198,7 @@ function shell() {
       <div class="auth-links"><a href="/privacy.html">پرائیویسی پالیسی</a><span>·</span><a href="/terms.html">استعمال کی شرائط</a></div>
     </div>
   </section>
-  <header id="appHeader"><div class="wrap"><div class="brand-row"><div class="brand">🏠 APNA KAAM</div><div class="header-actions"><button id="notificationBell" class="notification-bell" type="button" aria-label="Notifications" title="Notifications">🔔<span id="notificationCount" class="notification-count hidden">0</span></button><label class="language-label">زبان / Language<select id="languageSelect" aria-label="Language"><option value="ur">اردو</option><option value="en">English</option></select></label></div></div>
+  <header id="appHeader"><div class="wrap"><div class="brand-row"><div class="brand">🏠 RENT MATCH</div><div class="header-actions"><a class="back-to-apna" href="/">↩ APNA KAAM</a><button id="notificationBell" class="notification-bell" type="button" aria-label="Notifications" title="Notifications">🔔<span id="notificationCount" class="notification-count hidden">0</span></button><label class="language-label">زبان / Language<select id="languageSelect" aria-label="Language"><option value="ur">اردو</option><option value="en">English</option></select></label></div></div>
     <p>صحیح پراپرٹی، صحیح کرایہ دار — آسانی سے</p>
     <nav>
       <button data-tab="search" class="active">پراپرٹی تلاش کریں</button>
@@ -1041,7 +1044,7 @@ async function start() {
   // parent's Supabase localStorage key: parallel auth refreshes can lock both
   // pages and make the entire app appear frozen. The parent sends fresh
   // sessions through a scoped postMessage bridge instead.
-  if (window.parent !== window) {
+  if (isEmbedded) {
     window.addEventListener('message', async event => {
       if (event.origin !== window.location.origin || event.source !== window.parent ||
           event.data?.type !== 'APNA_KAAM_RENT_MATCH_SESSION') return;
