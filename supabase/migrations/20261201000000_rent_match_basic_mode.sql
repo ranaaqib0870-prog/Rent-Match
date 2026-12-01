@@ -37,6 +37,7 @@ end;
 $$;
 drop trigger if exists rent_match_free_post_limit on public.rent_match_listings;
 create trigger rent_match_free_post_limit before insert on public.rent_match_listings for each row execute function public.enforce_rent_match_free_post_limit();
+update public.service_categories set name_ur='کرایہ پر گھر / دکان',icon='🏠',is_active=true,sort_order=13 where lower(name_en)='rent match';
 insert into public.service_categories(name_ur,name_en,icon,is_active,sort_order)
 select 'کرایہ پر گھر / دکان','Rent Match','🏠',true,13
 where not exists(select 1 from public.service_categories where lower(name_en)='rent match');
