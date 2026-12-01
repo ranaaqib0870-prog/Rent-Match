@@ -7,4 +7,14 @@ export default defineConfig({
     // errors in every JSX module, including future components.
     jsx: 'automatic',
   },
+  build: {
+    // APNA KAAM and the embedded Rent Match experience are separate pages
+    // so Rent Match can keep its own styles and Supabase UI inside the Posts iframe.
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        rentMatch: 'rent-match.html',
+      },
+    },
+  },
 });
