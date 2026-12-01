@@ -350,3 +350,9 @@ footer{padding:28px 16px;color:#718278}
 body.embed-mode .search-intro,
 body.embed-mode .earning-below-search { display:none !important; }
 body.embed-mode #propertySearchPanel { display:block !important; }
+
+
+/* Standalone Rent Match navigation */
+.back-to-apna{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
+.back-to-apna:hover{background:rgba(255,255,255,.12)}
+@media(max-width:520px){.brand-row{flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:flex-end}.back-to-apna{font-size:11px;padding:7px 9px}}
