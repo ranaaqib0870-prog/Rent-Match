@@ -21,14 +21,14 @@ window.addEventListener('error', (event) => {
   if (!window.__rentMatchBootComplete) showStartupError(event.error || event.message);
 });
 window.addEventListener('unhandledrejection', (event) => {
-  if (!window.__rentMatchBootReady) showStartupError(event.reason);
+  if (!window.__rentMatchBootComplete) showStartupError(event.reason);
 });
 import('./rent-match.js').catch((error) => {
   console.error('[Rent Match] Module failed to load:', error);
   showStartupError(error);
 });
 setTimeout(() => {
-  if (!window.__rentMatchBootReady) {
+  if (!window.__rentMatchBootComplete) {
     showStartupError('Application startup did not finish within 12 seconds. Check the browser console and network connection.');
   }
 }, 12000);
