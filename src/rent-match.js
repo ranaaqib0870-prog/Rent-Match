@@ -1088,7 +1088,7 @@ async function start() {
           await supabase.auth.signOut({ scope: 'local' });
         }
         await refreshUser();
-        if (state.user && state.tab === 'search') await loadListings();
+        if (state.tab === 'search') await loadListings();
         if (state.user && state.tab === 'mine') await loadMyListings();
         if (state.user && state.tab === 'post') await loadPostLimitStatus();
         if (state.user && state.tab === 'premium') await loadPremium();
