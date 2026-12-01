@@ -1,8 +1,10 @@
 // Reliable startup wrapper for the standalone Rent Match page.
 // Keep a visible fallback if the application module fails before it can mount.
 const app = document.getElementById('app');
+window.__rentMatchBootComplete = false;
+window.__rentMatchBootReady = () => { window.__rentMatchBootComplete = true; };
 const showStartupError = (error) => {
-  if (!app || window.__rentMatchBootReady) return;
+  if (!app || window.__rentMatchBootComplete) return;
   const message = String(error?.message || error || 'Unknown startup error')
     .replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   app.innerHTML = `
@@ -16,7 +18,7 @@ const showStartupError = (error) => {
 };
 if (app) app.innerHTML = '<div style="padding:24px;text-align:center;color:#176346;font-family:system-ui,sans-serif">Rent Match شروع ہو رہی ہے…</div>';
 window.addEventListener('error', (event) => {
-  if (!window.__rentMatchBootReady) showStartupError(event.error || event.message);
+  if (!window.__rentMatchBootComplete) showStartupError(event.error || event.message);
 });
 window.addEventListener('unhandledrejection', (event) => {
   if (!window.__rentMatchBootReady) showStartupError(event.reason);
