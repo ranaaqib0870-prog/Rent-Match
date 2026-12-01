@@ -11,12 +11,13 @@ export default function App(){
  const ur=lang==='ur',admin=session?.user?.app_metadata?.role==='admin';
  useEffect(()=>{try{localStorage.setItem('apna-kaam-language',lang)}catch{}},[lang]);
  const t=(a,b)=>ur?a:b;
+ const withRentMatchCategory=rows=>{const list=rows||[];return list.some(c=>(c.name_en||'').toLowerCase()==='rent match')?list:[...list,{id:'rent-match-basic',name_ur:'کرایہ پر گھر / دکان',name_en:'Rent Match',icon:'🏠',is_active:true,sort_order:13}];};
  const notify=(s)=>{setErr('');setMsg(s)};
  const fail=(e)=>{setMsg('');setErr(e?.message||String(e)||t('کچھ غلط ہو گیا۔','Something went wrong.'))};
  const load=useCallback(async(s=session)=>{
   if(!db)return;
   const [{data:cats,error:ce}]=await Promise.all([db.from('service_categories').select('*').eq('is_active',true).order('sort_order')]);
-  if(ce)throw ce;setCategories(cats||[]);
+  if(ce)throw ce;setCategories(withRentMatchCategory(cats));
   if(!s){setProfile(null);setJobs([]);setRentListings([]);return;}
   const uid=s.user.id;
   const [{data:p,error:pe},{data:pr},{data:w},{data:le},{data:mineRows,error:me},{data:notifRows,error:ne}]=await Promise.all([
@@ -35,7 +36,7 @@ export default function App(){
   if(admin){const [{data:pay},{data:apps},{data:ledgerRows},{data:userRows}]=await Promise.all([db.from('job_payments').select('*,service_requests(title,area,assigned_provider_id,customer_id,status)').order('created_at',{ascending:false}).limit(100),db.from('provider_profiles').select('*,profiles(full_name,phone,home_area)').order('created_at',{ascending:false}).limit(100),db.from('job_commission_ledger').select('*').order('payment_confirmed_at',{ascending:false}).limit(200),db.from('profiles').select('id,full_name,phone,home_area').order('created_at',{ascending:false}).limit(200)]);setPayments(pay||[]);setProviderApps(apps||[]);setCommissionRows(ledgerRows||[]);setUsers(userRows||[]);}
  },[session,admin,ur]);
  useEffect(()=>{if(!db)return;let active=true,authEventReceived=false;const applySession=(event,nextSession)=>{if(!active)return;authEventReceived=true;setSession(nextSession);if(event==='INITIAL_SESSION')setTab(nextSession?'home':'account');if(event==='SIGNED_IN')setTab('home');if(event==='SIGNED_OUT')setTab('account');};const{data:{subscription}}=db.auth.onAuthStateChange(applySession);db.auth.getSession().then(({data,error})=>{if(!active||authEventReceived)return;if(error){console.warn('[APNA KAAM] Session restore check failed',error);return;}setSession(data.session||null);setTab(data.session?'home':'account');}).catch(error=>console.warn('[APNA KAAM] Session restore failed',error));return()=>{active=false;subscription.unsubscribe();};},[]);
- useEffect(()=>{if(db)db.from('service_categories').select('*').eq('is_active',true).order('sort_order').then(({data})=>setCategories(data||[]));},[]);
+ useEffect(()=>{if(db)db.from('service_categories').select('*').eq('is_active',true).order('sort_order').then(({data})=>setCategories(withRentMatchCategory(data)));},[]);
  useEffect(()=>{if(provider)setProviderForm({skill_summary:provider.skill_summary||'',service_areas:Array.isArray(provider.service_areas)?provider.service_areas.join(', '):(provider.service_areas||''),experience_years:provider.experience_years||0});},[provider]);
  useEffect(()=>{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(setSwRegistration).catch(e=>console.warn('[APNA KAAM] Service worker registration failed',e));},[]);
  useEffect(()=>{const onPrompt=e=>{e.preventDefault();setInstallPrompt(e)};const onInstalled=()=>{setIsInstalled(true);setInstallPrompt(null);notify(t('ایپ انسٹال ہو گئی۔','APNA KAAM is installed.'))};window.addEventListener('beforeinstallprompt',onPrompt);window.addEventListener('appinstalled',onInstalled);return()=>{window.removeEventListener('beforeinstallprompt',onPrompt);window.removeEventListener('appinstalled',onInstalled)};},[]);
