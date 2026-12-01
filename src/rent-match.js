@@ -8,10 +8,17 @@ globalThis.React = React;
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const isEmbedded = window.parent !== window;
+// Do not read window.localStorage directly: some in-app browsers and
+// sandboxed documents deny access through the localStorage property getter.
+const rentMatchStorage = {
+  getItem: (key) => safeStorageGet(key),
+  setItem: (key, value) => safeStorageSet(key, value),
+  removeItem: (key) => safeStorageRemove(key)
+};
 const supabase = url && anon ? createClient(url, anon, {
   auth: isEmbedded
     ? { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'apna-kaam-rent-match-embedded' }
-    : { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage }
+    : { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: rentMatchStorage }
 }) : null;
 
 const $ = (s) => document.querySelector(s);
@@ -116,9 +123,21 @@ const translations = {
 
 };
 let currentLanguage = 'ur';
-// Storage can be unavailable in some installed-browser contexts; never let it stop startup.
-function safeStorageGet(key) { try { return window.localStorage.getItem(key); } catch (error) { console.warn('Local storage read unavailable:', error); return null; } }
-function safeStorageSet(key, value) { try { window.localStorage.setItem(key, value); } catch (error) { console.warn('Local storage write unavailable:', error); } }
+// Storage can be unavailable in sandboxed/in-app browser contexts.
+// Keep a per-page fallback so storage denial never prevents the app from starting.
+const rentMatchMemoryStorage = new Map();
+function safeStorageGet(key) {
+  try { return window.localStorage.getItem(key); }
+  catch (error) { return rentMatchMemoryStorage.has(key) ? rentMatchMemoryStorage.get(key) : null; }
+}
+function safeStorageSet(key, value) {
+  try { window.localStorage.setItem(key, value); }
+  catch (error) { rentMatchMemoryStorage.set(key, String(value)); }
+}
+function safeStorageRemove(key) {
+  try { window.localStorage.removeItem(key); }
+  catch (error) { rentMatchMemoryStorage.delete(key); }
+}
 const reverseTranslations = Object.fromEntries(Object.entries(translations).map(([ur, en]) => [en, ur]));
 function translateValue(value, lang = currentLanguage) {
   if (lang === 'en') return translations[value] || value;
