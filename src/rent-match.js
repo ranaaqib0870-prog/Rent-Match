@@ -387,30 +387,35 @@ function shell() {
   $('#nearMe').addEventListener('click', async () => { await detectLocation(true); await loadListings(null, true); });
 }
 function setAppAccess() {
-  const allowed = !!state.user;
-  $('#authGate')?.classList.toggle('hidden', allowed);
-  $('#appHeader')?.classList.toggle('hidden', !allowed);
-  $('#appMain')?.classList.toggle('hidden', !allowed);
-  // Admin navigation is visible only to accounts whose Supabase profile role is admin.
-  document.querySelector('nav button[data-tab="admin"]')?.classList.toggle('hidden', !allowed || !state.admin);
-  if (!allowed) {
+  const signedIn = !!state.user;
+  // Keep property discovery available to everyone; only account actions need sign-in.
+  $('#authGate')?.classList.add('hidden');
+  $('#appHeader')?.classList.remove('hidden');
+  $('#appMain')?.classList.remove('hidden');
+  $('#notificationBell')?.classList.toggle('hidden', !signedIn);
+  $('#logout')?.classList.toggle('hidden', !signedIn);
+
+  // Admin navigation is visible only to accounts whose Supabase app_metadata role is admin.
+  document.querySelector('nav button[data-tab="admin"]')?.classList.toggle('hidden', !signedIn || !state.admin);
+
+  if (!signedIn && !['search', 'wanted', 'account'].includes(state.tab)) {
     state.tab = 'search';
     updateNotificationBadge(0);
-    // Restore the default screen after logout or session expiry.
-    document.querySelectorAll('.tab').forEach(section => section.classList.toggle('hidden', section.id !== 'search'));
-    document.querySelectorAll('nav button').forEach(button => button.classList.toggle('active', button.dataset.tab === 'search'));
   } else if (!state.admin && state.tab === 'admin') {
-    state.tab = 'search';
-    document.querySelectorAll('.tab').forEach(section => section.classList.toggle('hidden', section.id !== 'search'));
-    document.querySelectorAll('nav button').forEach(button => button.classList.toggle('active', button.dataset.tab === 'search'));
+    state.tab = signedIn ? 'search' : 'account';
   }
+
+  document.querySelectorAll('.tab').forEach(section => section.classList.toggle('hidden', section.id !== state.tab));
+  document.querySelectorAll('nav button').forEach(button => button.classList.toggle('active', button.dataset.tab === state.tab));
 }
 async function tab(name) {
-  // Session is restored once at startup. Avoid a remote Auth request on every
-  // tap: /auth/v1/user has been taking 20–90 seconds on this project.
-  if (!state.user) {
-    setAppAccess();
-    notice('آپ کا لاگ اِن سیشن موجود نہیں۔ براہِ کرم دوبارہ لاگ اِن کریں۔');
+  // Property discovery is public. Sign-in is required only for account actions
+  // such as posting, managing listings, commenting, payments, and notifications.
+  if (!state.user && !['search', 'wanted', 'account'].includes(name)) {
+    state.tab = 'account';
+    document.querySelectorAll('.tab').forEach(section => section.classList.toggle('hidden', section.id !== 'account'));
+    document.querySelectorAll('nav button').forEach(button => button.classList.toggle('active', button.dataset.tab === 'account'));
+    notice('یہ سہولت استعمال کرنے کے لیے پہلے Google یا Facebook سے لاگ اِن کریں۔');
     return;
   }
   if (name === 'admin' && !state.admin) return notice('یہ حصہ صرف ایڈمن کے لیے ہے۔');
@@ -605,7 +610,7 @@ async function loginWithProvider(provider) {
   if ($('#accountStatus')) $('#accountStatus').textContent = 'آپ کو محفوظ لاگ اِن صفحے پر بھیجا جا رہا ہے…';
   const { error } = await supabase.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: window.location.origin }
+    options: { redirectTo: new URL('/rent-match.html', window.location.origin).toString() }
   });
   if (error) {
     if ($('#accountStatus')) $('#accountStatus').textContent = 'لاگ اِن شروع نہیں ہو سکا۔';
@@ -1103,7 +1108,7 @@ async function start() {
       try {
         await refreshUser();
         setAppAccess();
-        if (state.tab === 'search' && state.user) await loadListings();
+        if (state.tab === 'search') await loadListings();
         if (state.tab === 'mine' && state.user) await loadMyListings();
         if (state.tab === 'post' && state.user) await loadPostLimitStatus();
         if (state.tab === 'premium' && state.user) await loadPremium();
@@ -1118,7 +1123,7 @@ async function start() {
   // unavailable request must not keep the login page spinning.
   refreshUser().then(async () => {
     setAppAccess();
-    if (state.user && state.tab === 'search') {
+    if (state.tab === 'search') {
       try { await loadListings(); }
       catch (error) { console.warn('Initial listings load failed:', error); }
     }
