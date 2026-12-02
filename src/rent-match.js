@@ -156,7 +156,10 @@ function translateApp(root = document.querySelector('#app')) {
   root.querySelectorAll('[placeholder], [aria-label], [title], [alt]').forEach(el => {
     for (const attr of ['placeholder', 'aria-label', 'title', 'alt']) {
       const value = el.getAttribute(attr);
-      if (value) el.setAttribute(attr, translateValue(value));
+      if (value) {
+        const translated = translateValue(value);
+        if (translated !== value) el.setAttribute(attr, translated);
+      }
     }
   });
 }
