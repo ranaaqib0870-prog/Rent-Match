@@ -24,6 +24,43 @@
 <meta name="twitter:title" content="APNA KAAM — آپ کا اپنا سروس پلیٹ فارم">
 <meta name="twitter:description" content="اپنے علاقے میں قابلِ اعتماد سروس پرووائیڈر تلاش کریں یا کام حاصل کریں۔">
 <meta name="twitter:image" content="https://apna-kaam-rust.vercel.app/apna-kaam-social-preview.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://apna-kaam-rust.vercel.app/#organization",
+      "name": "APNA KAAM",
+      "url": "https://apna-kaam-rust.vercel.app/",
+      "description": "A local services marketplace helping people find service providers and local work in Pakistan.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://apna-kaam-rust.vercel.app/apna-kaam-icon.svg"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://apna-kaam-rust.vercel.app/#website",
+      "url": "https://apna-kaam-rust.vercel.app/",
+      "name": "APNA KAAM",
+      "inLanguage": ["ur", "en"],
+      "publisher": { "@id": "https://apna-kaam-rust.vercel.app/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://apna-kaam-rust.vercel.app/#application",
+      "name": "APNA KAAM",
+      "url": "https://apna-kaam-rust.vercel.app/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": ["ur", "en"],
+      "description": "Find trusted local service providers or offer your skills and get local work.",
+      "publisher": { "@id": "https://apna-kaam-rust.vercel.app/#organization" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div id="root"><div class="boot" role="status" aria-live="polite">APNA KAAM<br><small>ایپ شروع ہو رہی ہے…</small></div></div>
@@ -38,5 +75,10 @@
 })();
 </script>
 <script type="module" src="/src/main.jsx"></script>
+<footer aria-label="Website information" style="padding:18px 14px;text-align:center;background:#f4f7f4;border-top:1px solid #e3ebe5;font:14px/2 system-ui,sans-serif">
+  <a href="/about.html" style="color:#176747;margin:0 9px">About APNA KAAM</a>
+  <a href="/privacy-policy.html" style="color:#176747;margin:0 9px">Privacy Policy</a>
+  <a href="/terms.html" style="color:#176747;margin:0 9px">Terms &amp; Conditions</a>
+</footer>
 </body>
 </html>
