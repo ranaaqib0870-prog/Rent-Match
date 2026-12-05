@@ -476,3 +476,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .premium-popular-all>b{font-size:10px}
   .premium-popular-all>i{font-size:12px}
 }
+
+
+/* Keep the APNA KAAM identity line fully visible inside the hero portrait */
+.premium-reference-script{
+  top:7%;
+  right:4%;
+  max-width:86%;
+  padding:9px 14px 7px;
+  border:1px solid rgba(9,35,77,.10);
+  border-radius:14px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 5px 16px rgba(9,35,77,.12);
+  color:#09234d;
+  font-family:'Noto Nastaliq Urdu',Georgia,serif;
+  font-size:clamp(14px,1.8vw,21px);
+  font-style:normal;
+  line-height:1.85;
+  text-align:center;
+  transform:none;
+  white-space:normal;
+}
+.premium-reference-script i{height:3px;margin:3px auto 0}
+@media(max-width:760px){
+  .premium-reference-script{
+    top:5%;
+    right:4%;
+    max-width:88%;
+    padding:6px 10px 5px;
+    border-radius:11px;
+    font-size:13px;
+    line-height:1.8;
+  }
+}
