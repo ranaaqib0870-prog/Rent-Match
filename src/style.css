@@ -585,3 +585,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
   .premium-reference-script i{height:2px;width:48%;margin-top:2px}
 }
+
+
+/* Match the tagline typeface to the premium hero Urdu typography; keep it compact for the portrait */
+.premium-reference-script{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:clamp(13px,1.55vw,18px);
+  font-weight:700;
+  line-height:1.9;
+  max-width:72%;
+  padding:6px 10px 5px;
+  transform:none;
+}
+@media(max-width:760px){
+  .premium-reference-script{
+    font-family:'Noto Nastaliq Urdu',serif;
+    font-size:12px;
+    line-height:1.85;
+    max-width:76%;
+    padding:5px 8px 4px;
+  }
+}
