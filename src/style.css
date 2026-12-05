@@ -509,3 +509,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     line-height:1.8;
   }
 }
+
+
+/* Fresh premium Urdu calligraphy treatment for the brand signature */
+.premium-reference-script{
+  top:6%;
+  right:4%;
+  max-width:88%;
+  padding:12px 18px 10px;
+  border:1px solid rgba(8,139,62,.22);
+  border-radius:18px 18px 5px 18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(239,250,242,.96));
+  box-shadow:0 9px 24px rgba(9,35,77,.15),inset 0 1px 0 #fff;
+  color:#087c39;
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:clamp(17px,2.15vw,25px);
+  font-weight:700;
+  font-style:normal;
+  line-height:2.05;
+  text-align:center;
+  text-shadow:0 1px 0 #fff;
+  transform:rotate(-2deg);
+}
+.premium-reference-script i{
+  height:4px;
+  width:62%;
+  margin:3px auto 0;
+  border-radius:99px;
+  background:linear-gradient(90deg,#0a8d3c,#8bd5a2,#0a8d3c);
+  transform:none;
+}
+@media(max-width:760px){
+  .premium-reference-script{
+    top:5%;
+    right:3%;
+    max-width:90%;
+    padding:8px 12px 7px;
+    border-radius:14px 14px 4px 14px;
+    font-size:16px;
+    line-height:2;
+    transform:rotate(-1.5deg);
+  }
+  .premium-reference-script i{height:3px;width:58%;margin-top:2px}
+}
