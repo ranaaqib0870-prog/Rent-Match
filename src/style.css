@@ -359,3 +359,7 @@
  .premium-reference-stats>div>small{font-size:8px}
  .premium-reference-stats:after{width:45%;right:-12%;top:-65px}
 }
+
+/* Popular services now contains every active service category */
+.premium-popular-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+@media(max-width:760px){.premium-popular-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
