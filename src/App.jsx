@@ -115,7 +115,19 @@ export default function App(){
   </div>
   <div className="premium-reference-trust"><div>🛡️ <span><b>{t('محفوظ اور قابلِ اعتماد','Safe & Secure')}</b><small>{t('محفوظ پلیٹ فارم','Protected platform')}</small></span></div><div>⚡ <span><b>{t('تیز اور آسان','Fast & Easy')}</b><small>{t('آسان طریقۂ کار','Simple process')}</small></span></div><div>🤝 <span><b>{t('بھروسہ مند پلیٹ فارم','Trusted Platform')}</b><small>{t('مقامی کمیونٹی','Local community')}</small></span></div><div>★ <span><b>5% {t('پلیٹ فارم کمیشن','Platform Commission')}</b><small>{t('صرف مکمل اور ادا شدہ کام پر','Only completed & paid jobs')}</small></span></div></div>
   <button className="premium-reference-search" onClick={()=>setTab('jobs')}><span>⌕</span><b>{t('سروس تلاش کریں (مثلاً الیکٹریشن، پلمبر، ڈرائیور...)','Search services (e.g. Electrician, Plumber, Driver...)')}</b><i>📍 {t('خوشاب • جوہرآباد','Khushab • Joharabad')}</i><strong>{t('تلاش کریں','Search')}</strong></button>
-  <div className="premium-reference-bottom"><span>{t('اپنے علاقے کی سروسز، ایک ہی جگہ','LOCAL SERVICES. ALL IN ONE PLACE')}</span><b>{t('اپنے علاقے کے ساتھ آگے بڑھیں','GROW TOGETHER WITH APNA KAAM')}</b></div>
+  <section className="premium-popular" aria-label={t('مشہور سروسز','Popular services')}>
+   <div className="premium-popular-heading"><span></span><h2>{t('مشہور سروسز','Our Popular Services')}</h2><span></span></div>
+   <div className="premium-popular-grid">
+    {categories.filter(c=>(c.name_en||'').toLowerCase()!=='rent match').slice(0,8).map(c=><button type="button" className="premium-popular-card" key={c.id} onClick={()=>{setForm(f=>({...f,category_id:c.id}));setTab('post')}}><span>{c.icon||'🛠️'}</span><b>{catName(c)}</b></button>)}
+    <button type="button" className="premium-popular-card premium-popular-all" onClick={()=>setTab('home')}><span>▦</span><b>{t('تمام سروسز','View All')} →</b></button>
+   </div>
+  </section>
+  <div className="premium-reference-stats">
+   <div><span>🧰</span><b>{categories.filter(c=>(c.name_en||'').toLowerCase()!=='rent match').length}+</b><small>{t('سروس کیٹیگریز','Service Categories')}</small></div>
+   <div><span>📋</span><b>{jobs.length}</b><small>{t('دستیاب کام','Open Jobs')}</small></div>
+   <div><span>📍</span><b>2</b><small>{t('ابتدائی شہر','Launch Areas')}</small></div>
+   <div><span>★</span><b>5%</b><small>{t('مکمل اور ادا شدہ کام پر کمیشن','Commission on completed & paid jobs')}</small></div>
+  </div>
  </section>}
 
  {(msg||err)&&<div className={'notice '+(err?'bad':'good')}>{err||msg}<button onClick={()=>{setErr('');setMsg('')}}>×</button></div>}
