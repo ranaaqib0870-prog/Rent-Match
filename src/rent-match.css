@@ -356,3 +356,36 @@ body.embed-mode #propertySearchPanel { display:block !important; }
 .back-to-apna{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
 .back-to-apna:hover{background:rgba(255,255,255,.12)}
 @media(max-width:520px){.brand-row{flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:flex-end}.back-to-apna{font-size:11px;padding:7px 9px}}
+
+
+/* APNA KAAM premium hero palette shared with the main marketplace */
+:root{
+ --ak-navy:#09234d;--ak-navy-deep:#071b3d;--ak-green:#07963c;--ak-green-bright:#12a84d;
+ --ak-ink:#102b52;--ak-muted:#687b91;--ak-border:#dfe8f3;--ak-soft:#f3f7fc;
+}
+html{background:#f2f6fb}
+body{background:linear-gradient(180deg,#f6f9fd 0%,#eef4f9 100%);color:var(--ak-ink)}
+header{background:linear-gradient(110deg,var(--ak-navy-deep),var(--ak-navy) 68%,#087b3c);box-shadow:0 10px 28px rgba(9,35,77,.16)}
+.brand{letter-spacing:.4px}
+nav button{background:#ffffff18;border:1px solid #ffffff45;color:#fff;border-radius:999px}
+nav button.active{background:#fff;color:var(--ak-green)}
+.panel,.card,.earning-card,.search-panel,.property-card,.payment-history-row,.payment-admin-row{
+ border:1px solid var(--ak-border);border-radius:17px;box-shadow:0 10px 28px rgba(9,35,77,.08);background:#fff
+}
+.search-intro,.earning-panel{background:linear-gradient(135deg,#f0f6ff 0%,#f0faf3 100%);border:1px solid #dce8f3;border-radius:20px}
+.search-intro .eyebrow,.earning-heading .eyebrow{color:var(--ak-green)}
+.search-intro h1,.earning-heading h2,.results-heading h2{color:var(--ak-navy)}
+button,.btn{border-radius:999px}
+.primary,.btn.primary{background:linear-gradient(100deg,var(--ak-green),#087c36);color:#fff;border:1px solid #12a84d;box-shadow:0 7px 18px rgba(7,150,60,.2)}
+.secondary,.btn.secondary{background:#edf4fc;color:var(--ak-navy);border:1px solid #d6e2f0}
+.danger,.btn.danger{background:#fff0ee;color:#a13b32;border:1px solid #f0d2ce}
+input,select,textarea{border-color:#d4e0ee;background:#fbfdff;color:var(--ak-ink);border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(7,150,60,.13);border-color:var(--ak-green)}
+.pill,.earning-badge{background:#e9f7ee;color:#087c39}
+.price{color:var(--ak-green)}
+.property-media{background:#edf4fc}
+.empty,.notice{border-color:#cbd9eb;background:#fff;color:var(--ak-muted);border-radius:15px}
+.notification-item{border-color:var(--ak-border);border-radius:13px}
+.notification-item.unread{border-color:#9ccfac;background:#f0faf3}
+.back-to-apna{border-color:#ffffff65;background:#ffffff12}
+@media(max-width:700px){.search-intro{border-radius:16px}.panel{border-radius:15px}}
