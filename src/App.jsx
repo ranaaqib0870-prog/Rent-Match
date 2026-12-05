@@ -122,10 +122,10 @@ export default function App(){
    <div className="premium-popular-grid">
     {(showAllPopular?popularCategories:popularCategories.slice(0,6)).map(c=><button type="button" className="premium-popular-card" key={c.id} onClick={()=>{if((c.name_en||'').trim().toLowerCase()==='rent match'){window.location.assign('/rent-match.html');return;}setForm(f=>({...f,category_id:c.id}));setTab('post')}}><span>{c.icon||'🛠️'}</span><b>{catName(c)}</b></button>)}
    </div>
-   {popularCategories.length>6&&<button type="button" className="ghost" onClick={()=>setShowAllPopular(v=>!v)}>{showAllPopular?t('کم دکھائیں','See Less'):t('مزید سروسز دیکھیں','See More Services')}</button>}
+   {popularCategories.length>6&&<button type="button" className="premium-popular-card premium-popular-all" aria-expanded={showAllPopular} onClick={()=>setShowAllPopular(v=>!v)}><span aria-hidden="true">▦</span><b>{showAllPopular?t('کم دکھائیں','See Less'):t('مزید سروسز','See More')}</b><i aria-hidden="true">{showAllPopular?'↑':'→'}</i></button>}
   </section>
   <div className="premium-reference-stats">
-   <div><span>🧰</span><b>{categories.filter(c=>!['home help','rent match'].includes((c.name_en||'').trim().toLowerCase())).length}+</b><small>{t('سروس کیٹیگریز','Service Categories')}</small></div>
+   <div><span>🧰</span><b>{popularCategories.length}+</b><small>{t('سروس کیٹیگریز','Service Categories')}</small></div>
    <div><span>📋</span><b>{jobs.length}</b><small>{t('دستیاب کام','Open Jobs')}</small></div>
    <div><span>📍</span><b>2</b><small>{t('ابتدائی شہر','Launch Areas')}</small></div>
    <div><span>★</span><b>5%</b><small>{t('مکمل اور ادا شدہ کام پر کمیشن','Commission on completed & paid jobs')}</small></div>
