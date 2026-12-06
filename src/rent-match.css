@@ -356,3 +356,42 @@ body.embed-mode #propertySearchPanel { display:block !important; }
 .back-to-apna{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}
 .back-to-apna:hover{background:rgba(255,255,255,.12)}
 @media(max-width:520px){.brand-row{flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:flex-end}.back-to-apna{font-size:11px;padding:7px 9px}}
+
+
+/* RENT MATCH premium real-estate hero — scoped to this page only */
+.rm-luxury-hero{position:relative;isolation:isolate;min-height:490px;margin:0 0 28px;overflow:hidden;border-radius:0 0 28px 28px;background:#172b25;color:#fff;display:flex;align-items:center;box-shadow:0 22px 55px #152b231c}
+.rm-hero-photo{position:absolute;inset:0;z-index:-2;background-image:url('https://images.unsplash.com/photo-160059-minimal-placeholder?auto=format&fit=crop&w=2200&q=85');background-image:url('https://images.unsplash.com/photo-1600595628635-6f5e5b6a4c8d?auto=format&fit=crop&w=2200&q=85');background-size:cover;background-position:center 54%;transform:scale(1.015)}
+.rm-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,24,19,.84) 0%,rgba(10,28,22,.66) 43%,rgba(10,28,22,.12) 100%),linear-gradient(0deg,rgba(7,21,17,.34),transparent 45%)}
+.rm-hero-copy{width:min(100%,1160px);margin:0 auto;padding:78px clamp(24px,7vw,92px) 92px;text-align:left}
+.rm-hero-kicker{display:flex;align-items:center;gap:12px;color:#e3cda7;font-size:10px;font-weight:800;letter-spacing:2.4px}
+.rm-hero-kicker i{display:inline-block;width:28px;height:1px;background:#d6b783}
+.rm-hero-copy h1{max-width:660px;margin:20px 0 12px;color:#fff;font-family:'DM Sans',sans-serif;font-size:clamp(42px,6.2vw,76px);font-weight:600;letter-spacing:-2.7px;line-height:1.05}
+.rm-hero-copy h1 em{color:#e6c99b;font-style:normal}
+.rm-hero-copy>p{margin:0;color:#f0eee8;font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.7;letter-spacing:.1px}
+.rm-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rm-hero-actions button{min-width:168px;min-height:51px;padding:13px 20px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:25px;transition:transform .18s ease,background .18s ease}
+.rm-hero-actions button:hover{transform:translateY(-2px)}
+.rm-hero-primary{border:1px solid #e5c99b;background:#e5c99b;color:#20372d}
+.rm-hero-primary:hover{background:#f0d9b4}
+.rm-hero-secondary{border:1px solid #ffffffa8;background:#ffffff12;color:#fff;backdrop-filter:blur(8px)}
+.rm-hero-secondary:hover{background:#ffffff25}
+.rm-hero-actions button span{font-size:17px;line-height:1}
+.rm-hero-trust{display:flex;align-items:center;gap:9px;margin-top:28px;color:#e8e9e3;font-size:11px;letter-spacing:.2px}
+.rm-hero-trust span{width:23px;height:23px;display:grid;place-items:center;border:1px solid #ffffff75;border-radius:50%;color:#e5c99b}
+.rm-hero-caption{position:absolute;right:clamp(20px,5vw,62px);bottom:26px;display:grid;gap:5px;text-align:right;color:#fff}
+.rm-hero-caption span{font-size:8px;letter-spacing:2px;color:#e5c99b}
+.rm-hero-caption b{font-size:12px;font-weight:600}
+@media(max-width:700px){
+ .rm-luxury-hero{min-height:490px;margin:0 -12px 22px;border-radius:0 0 22px 22px;align-items:flex-end}
+ .rm-hero-photo{background-position:58% center}
+ .rm-hero-shade{background:linear-gradient(0deg,rgba(7,22,17,.94) 0%,rgba(8,25,19,.78) 43%,rgba(8,25,19,.12) 100%)}
+ .rm-hero-copy{padding:170px 23px 82px}
+ .rm-hero-kicker{font-size:8px;letter-spacing:1.6px}
+ .rm-hero-copy h1{font-size:clamp(39px,11vw,54px);letter-spacing:-1.8px;line-height:1.04;margin:15px 0 10px}
+ .rm-hero-copy>p{font-size:14px;max-width:290px}
+ .rm-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:23px}
+ .rm-hero-actions button{min-width:0;width:100%;min-height:48px;padding:12px 11px;gap:7px;font-size:11px}
+ .rm-hero-trust{margin-top:20px;font-size:10px}
+ .rm-hero-caption{right:20px;bottom:17px}
+}
+@media(min-width:701px){.rm-luxury-hero{min-height:520px}}
