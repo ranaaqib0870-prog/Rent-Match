@@ -235,12 +235,21 @@ function shell() {
   <main id="appMain" class="wrap">
     <div class="page-layout"><div class="page-content">
     <section id="search" class="tab">
-      <div class="search-intro">
-        <span class="eyebrow">APNA KAAM</span>
-        <h1>گھر یا دکان تلاش کریں</h1>
-        <p>اپنی ضرورت کے مطابق پراپرٹی تلاش کرنے کے لیے یہاں کلک کریں۔</p>
-        <button id="openPropertySearch" class="primary" type="button">گھر یا دکان تلاش کریں</button>
-      </div>
+      <section class="rm-luxury-hero" aria-labelledby="rmHeroTitle">
+        <div class="rm-hero-photo" role="img" aria-label="Luxury modern home with landscaped garden"></div>
+        <div class="rm-hero-shade"></div>
+        <div class="rm-hero-copy" dir="ltr">
+          <span class="rm-hero-kicker">RENT MATCH <i></i> A BETTER WAY TO FIND HOME</span>
+          <h1 id="rmHeroTitle">Find Your <em>Perfect Place</em></h1>
+          <p>Homes and shops for rent, all in one place.</p>
+          <div class="rm-hero-actions">
+            <button id="heroRentHome" class="rm-hero-primary" type="button">Rent a Home <span>↗</span></button>
+            <button id="heroFindShop" class="rm-hero-secondary" type="button">Find a Shop <span>↗</span></button>
+          </div>
+          <div class="rm-hero-trust"><span>⌂</span> Discover spaces that feel like yours</div>
+        </div>
+        <div class="rm-hero-caption" dir="ltr"><span>CURATED SPACES</span><b>Find a place to belong.</b></div>
+      </section>
       <div class="earning-below-search">      <section class="earning-panel" aria-labelledby="earningTitle">
         <div class="earning-heading"><span class="eyebrow">APNA KAAM BUSINESS</span><h2 id="earningTitle">اپنے اشتہار کو نمایاں کریں اور جلد کرایہ دار پائیں</h2><p>عام پراپرٹی اشتہار ہمیشہ مفت رہے گا۔ اضافی رسائی کے لیے اختیاری paid سہولیات پیش کی جائیں گی۔</p><p class="muted">عام صارف ہر 10 دن میں ایک مفت اشتہار لگا سکتا ہے۔ اضافی اشتہارات کے لیے Premium پیکج دستیاب ہوگا۔</p></div>
         <div class="earning-grid">
@@ -367,11 +376,13 @@ function shell() {
   });
   $('#mediaViewer').addEventListener('click', e => { if (e.target.id === 'mediaViewer' || e.target.closest('.media-viewer-close')) closeMedia(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMedia(); });
-  $('#openPropertySearch').addEventListener('click', () => {
+  const revealPropertySearch = (type = '') => {
     $('#propertySearchPanel').classList.remove('hidden');
-    $('#openPropertySearch').classList.add('hidden');
+    $('#propertySearchPanel').querySelector('select[name="type"]').value = type;
     $('#propertySearchPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  };
+  $('#heroRentHome').addEventListener('click', () => revealPropertySearch('house'));
+  $('#heroFindShop').addEventListener('click', () => revealPropertySearch('shop'));
   $('#searchForm').addEventListener('submit', e => { e.preventDefault(); loadListings(new FormData(e.target), false); });
   $('#postForm').addEventListener('submit', publish);
   $('#wantedForm').addEventListener('submit', matchWanted);
