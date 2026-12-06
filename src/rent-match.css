@@ -395,3 +395,123 @@ body.embed-mode #propertySearchPanel { display:block !important; }
  .rm-hero-caption{right:20px;bottom:17px}
 }
 @media(min-width:701px){.rm-luxury-hero{min-height:520px}}
+
+
+/* RENT MATCH complete luxury theme: forest green, warm ivory and champagne gold.
+   This stylesheet is imported only by the Rent Match page. */
+:root{
+  --rm-green:#173c30;
+  --rm-green-dark:#102d24;
+  --rm-green-mid:#285744;
+  --rm-gold:#c9a66b;
+  --rm-gold-light:#ead8b8;
+  --rm-ivory:#fbf8f1;
+  --rm-paper:#fffdf8;
+  --rm-ink:#24352c;
+  --rm-muted:#718076;
+  --rm-border:#e8e0d2;
+  --rm-shadow:0 12px 34px rgba(36,48,39,.075);
+}
+html{background:var(--rm-ivory)}
+body{background:var(--rm-ivory);color:var(--rm-ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{min-height:100vh;background:linear-gradient(180deg,#fbf8f1 0%,#f6f2e9 100%)}
+header#appHeader{
+ background:linear-gradient(112deg,#102d24 0%,#173c30 58%,#285744 100%);
+ color:#fff;padding:20px 16px 17px;
+ border-bottom:1px solid rgba(201,166,107,.55);
+ box-shadow:0 12px 30px rgba(16,45,36,.16)
+}
+#appHeader .brand{color:#fff;font-size:clamp(24px,3vw,31px);font-weight:900;letter-spacing:.8px}
+#appHeader p{color:#e9e1d3}
+#appHeader nav{gap:8px;margin-top:13px}
+#appHeader nav button{
+ color:#f8f4ec;background:rgba(255,255,255,.075);
+ border:1px solid rgba(234,216,184,.28);border-radius:999px;
+ padding:10px 15px;font-size:13px;font-weight:750
+}
+#appHeader nav button:hover{background:rgba(201,166,107,.18);border-color:var(--rm-gold)}
+#appHeader nav button.active{background:var(--rm-gold-light);border-color:var(--rm-gold-light);color:var(--rm-green-dark);box-shadow:0 4px 12px #00000018}
+#appHeader .language-label{color:#f3eadb}
+#appHeader .language-label select{border:1px solid #d8c49e;background:#fffdf8;color:var(--rm-green-dark)}
+#appHeader .back-to-apna{border-color:#c9a66b;color:#f7e7c9}
+#appHeader .back-to-apna:hover{background:#c9a66b22}
+#appHeader .notification-bell{background:#fffdf8;color:var(--rm-green);border-color:#d8c49e}
+main#appMain{max-width:1180px;padding:24px 18px 42px}
+.panel,.card,.earning-panel,.earning-card,.auth-card{
+ background:var(--rm-paper);border:1px solid var(--rm-border);
+ border-radius:18px;box-shadow:var(--rm-shadow)
+}
+.panel{padding:22px;margin-bottom:17px}
+.panel h2,.earning-heading h2,.admin-reports h3,.payment-account h3{color:var(--rm-green-dark);font-weight:850;letter-spacing:-.2px}
+.panel h2{font-size:21px}
+.search-panel{background:#fffdf8;border-color:#e4d8c3}
+.search-panel h2{font-size:19px}
+label{color:#344b3e;font-weight:750}
+input,select,textarea{
+ background:#fffefa;color:var(--rm-ink);border:1px solid #d9d0c1;
+ border-radius:11px;min-height:46px;padding:11px 13px
+}
+input::placeholder,textarea::placeholder{color:#9a9b91}
+input:focus,select:focus,textarea:focus{border-color:var(--rm-gold);box-shadow:0 0 0 3px rgba(201,166,107,.18)}
+button,.btn{border-radius:11px;font-weight:800}
+button.primary,.primary,.btn.primary{background:var(--rm-green);color:#fff;border:1px solid var(--rm-green)}
+button.primary:hover,.primary:hover,.btn.primary:hover{background:var(--rm-green-dark);box-shadow:0 7px 18px rgba(16,45,36,.18)}
+button.secondary,.secondary,.btn.secondary{background:#f2eadb;color:var(--rm-green-dark);border:1px solid #e3d3b4}
+button.danger,.danger{background:#fff0ed;color:#963d32;border:1px solid #efd0c8}
+.results-heading{margin:28px 2px 14px;align-items:center}
+.results-heading h2{color:var(--rm-green-dark);font-size:23px;font-weight:850}
+.results-heading span,.muted{color:var(--rm-muted)}
+.cards{gap:16px}
+.property-card,.card{overflow:hidden;border-radius:17px;background:#fffdf8;border-color:#e6dece;box-shadow:0 7px 22px rgba(37,50,40,.07)}
+.property-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(37,50,40,.12)}
+.property-media{background:#eee8dc}
+.property-card .body{padding:17px}
+.property-card .price{color:#9a7138;font-weight:900}
+.property-tags .pill,.pill{background:#edf2eb;color:#285744;border:1px solid #dce6d8}
+.property-placeholder{background:linear-gradient(135deg,#f2ecdf,#e8e0d0);color:#8b795b}
+.details-toggle{background:#f2eadb;color:var(--rm-green-dark);border:1px solid #e5d5b8}
+.property-details,.comments-section{border-color:#e9e1d4}
+.comment-item,.notification-item{background:#faf7f0;border-color:#e9e0d1}
+.notification-item.unread{background:#f3f0e5;border-color:#c9a66b}
+.earning-panel{background:linear-gradient(145deg,#f5f0e5,#fffdf8);border-color:#e4d6bd;padding:20px}
+.earning-heading .eyebrow,.earning-badge{color:#76572c;background:#f1e6d2}
+.earning-heading h2{color:var(--rm-green-dark)}
+.earning-heading p,.earning-note,.earning-card p{color:#6d786f}
+.earning-grid{gap:13px}
+.earning-card{background:#fffdf8;border-color:#e7dece;box-shadow:0 5px 16px rgba(38,48,39,.055)}
+.earning-card h3{color:var(--rm-green-dark)}
+.earning-card.featured-plan{border-color:#c9a66b;background:linear-gradient(145deg,#fffaf0,#fffdf8)}
+.earning-card.agent-plan{border-color:#d8e1d4;background:linear-gradient(145deg,#f3f6ef,#fffdf8)}
+.payment-account{background:#f5f0e5;border-color:#e2d2b4;color:var(--rm-ink)}
+.payment-history-row,.payment-admin-row,.admin-report-row{background:#fffdf8;border-color:#e6dece;border-radius:14px}
+.payment-proof-link{color:#80602f}
+.agent-profile-panel,.agent-public-profile{background:#f7f5ed;border-color:#dcd4c2;color:var(--rm-green-dark)}
+.agent-profile-panel h3{color:var(--rm-green-dark)}
+.verified-agent-badge{background:#edf3e9!important;color:#285744!important;border-color:#cddcc8}
+.empty,.notice{background:#faf7f0;border-color:#d9c9a9;color:#65746a;border-radius:14px}
+#postLimitStatus{background:#f5f0e5;border-color:#e5d6b8;color:#5f4b2c}
+footer{color:#7b8177}
+.auth-gate{background:radial-gradient(ellipse at top,#eee4d0 0%,#faf7f0 52%,#f2eee5 100%)}
+.auth-card{border-color:#e5d9c4;border-radius:24px;box-shadow:0 20px 60px rgba(25,55,40,.13)}
+.auth-logo{color:var(--rm-green);letter-spacing:.8px}
+.auth-kicker{background:#f1e6d2;color:#795a2e}
+.auth-card h1{color:var(--rm-green-dark)}
+.auth-card>p,.auth-card .auth-footnote{color:#718076}
+.auth-links a{color:#876432}
+#mediaViewer{background:rgba(12,29,23,.96)}
+.media-viewer-close{background:#f4ead8;color:#173c30}
+.app-toast{background:var(--rm-green-dark);border:1px solid #c9a66b}
+:focus-visible{outline-color:rgba(201,166,107,.65)}
+@media(max-width:700px){
+ header#appHeader{padding:15px 12px 12px}
+ #appHeader nav button{padding:9px 13px;font-size:12px}
+ main#appMain{padding:15px 11px 30px}
+ .panel{padding:16px;border-radius:15px}
+ .results-heading h2{font-size:19px}
+ .cards{gap:12px}
+ .property-card .body{padding:14px}
+ .earning-panel{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .property-card:hover{transform:none}
+}
