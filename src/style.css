@@ -133,7 +133,7 @@
 }
 
 /* Modern APNA KAAM sign-up and sign-in experience */
-.modern-auth-page{width:min(100%,1020px);min-height:620px;margin:12px auto 28px;display:grid;grid-template-columns:.92fr 1.08fr;overflow:hidden;border:1px solid #e1ebe3;border-radius:26px;background:#fff;box-shadow:0 22px 65px #123d2b14}
+.modern-auth-page{width:min(100%,680px);min-height:0;margin:12px auto 28px;display:grid;grid-template-columns:1fr;overflow:hidden;border:1px solid #e1ebe3;border-radius:26px;background:#fff;box-shadow:0 22px 65px #123d2b14}
 .modern-auth-aside{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,58px);background:linear-gradient(145deg,#0c382b 0%,#14583d 52%,#23764f 100%);color:#fff}
 .modern-brand-mark{width:58px;height:58px;border-radius:19px;display:grid;place-items:center;background:#ffffff1c;border:1px solid #ffffff42;font-family:'Noto Nastaliq Urdu',serif;font-size:36px;margin-bottom:32px}
 .modern-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#b9dfc7}
