@@ -237,3 +237,20 @@
 .rent-contact a{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:10px;background:#eaf4ed;color:#176747;font-size:12px;font-weight:800}
 .rent-contact a:last-child{background:#e9f5ee;color:#147448}
 @media(max-width:650px){.rent-grid{grid-template-columns:1fr}.rent-filters{grid-template-columns:1fr}.rent-gallery,.rent-photo{height:145px}.posts-tabs button{padding:10px 11px;font-size:11px}.rent-card-body{padding:14px}}
+
+
+/* APNA KAAM hero readability refinement — isolated release branch */
+.hero > div:first-child{position:relative;z-index:1;max-width:680px}
+.hero .eyebrow{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.12);color:#f3fff7;font-size:11px;letter-spacing:.08em}
+.hero h1{max-width:700px;color:#fff;font-family:system-ui,'Noto Nastaliq Urdu',sans-serif;font-size:clamp(28px,3.7vw,44px);font-weight:850;line-height:1.55;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.hero p{max-width:620px;color:#f0f8f3;font-size:clamp(14px,1.35vw,16px);font-weight:550;line-height:1.9;text-shadow:0 1px 10px rgba(0,0,0,.18)}
+.heroart{min-width:0}
+.heroart .owner-photo{display:block;width:min(100%,340px);height:clamp(220px,27vw,330px);object-fit:cover;object-position:center 28%;border:5px solid rgba(255,255,255,.88);border-radius:34px 34px 110px 34px;box-shadow:0 22px 55px rgba(0,0,0,.28)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;gap:16px;padding:24px 18px 20px}
+ .hero > div:first-child{order:1}
+ .heroart{order:2;height:auto;min-height:0;display:flex;justify-content:center}
+ .hero h1{font-size:clamp(25px,7vw,32px);line-height:1.55;margin:10px 0}
+ .hero p{font-size:14px;line-height:1.8}
+ .heroart .owner-photo{width:min(82vw,300px);height:clamp(230px,70vw,310px);object-position:center 25%}
+}
