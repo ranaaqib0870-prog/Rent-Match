@@ -268,3 +268,6 @@
 .hero-chip{position:absolute;background:#fff;color:#174c37;border:1px solid #f0dca9;padding:10px 14px;border-radius:14px;font-size:12px;font-weight:850;box-shadow:0 12px 28px rgba(0,0,0,.2);white-space:nowrap}
 .hero-chip-one{top:12px;right:2%}.hero-chip-two{bottom:18px;left:1%}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:12px;padding:28px 19px 24px;min-height:auto}.hero>div:first-child{order:1}.heroart{order:2;height:205px;min-height:205px}.heroart .artcircle{width:150px;height:150px;font-size:58px}.heroart .artcircle b{width:39px;height:39px;font-size:32px;margin-bottom:28px}.hero-chip{font-size:10px;padding:8px 10px}.hero-chip-one{top:0;right:4%}.hero-chip-two{bottom:4px;left:4%}.hero .hero-tagline{font-size:17px;line-height:1.75}.hero .hero-support{font-size:13px;line-height:1.8}}
+
+/* APNA KAAM text-only hero layout */
+.hero{grid-template-columns:minmax(0,1fr)!important;}
