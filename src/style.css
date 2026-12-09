@@ -461,3 +461,51 @@
 }
 @media(max-width:390px){.premium-reference-main{min-height:395px}.premium-reference-copy h1{font-size:27px}.premium-reference-portrait{min-height:340px}.premium-business-banner>button{padding:8px 7px;font-size:8px}}
 @media(min-width:761px){.mobile-bottom-nav{display:none!important}}
+
+/* APNA KAAM + Rent Match hero carousel */
+.rent-match-hero-slide{position:relative;isolation:isolate;overflow:hidden;min-height:470px;padding:30px clamp(18px,5vw,64px);color:#fff;background:linear-gradient(120deg,#061d43 0%,#07508a 52%,#063d43 100%);border-radius:0 0 25px 25px}
+.rent-match-hero-slide:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 32%,#6cc8ff88,transparent 40%),linear-gradient(160deg,transparent 70%,#087b4d 71%,#087b4d 76%,transparent 77%)}
+.rent-match-slide-inner{min-height:410px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;max-width:1250px;margin:auto}
+.rent-match-slide-copy{position:relative;z-index:3}
+.rent-match-slide-kicker{display:inline-block;padding:9px 16px;border:1px solid #bce9ce;border-radius:99px;background:linear-gradient(90deg,#087747,#0b9860);font-size:12px;font-weight:900;letter-spacing:.4px}
+.rent-match-slide-copy h2{margin:20px 0 12px;font-size:clamp(34px,5vw,60px);line-height:1.08;font-weight:950;color:#fff}
+.rent-match-slide-copy h2 em{font-style:normal;color:#f5ca55}
+.rent-match-slide-copy p{max-width:550px;margin:0 0 18px;font-size:clamp(14px,1.5vw,19px);line-height:1.6;color:#edf5ff}
+.rent-match-slide-points{display:flex;flex-wrap:wrap;gap:9px 16px;margin:18px 0 23px;font-size:12px;font-weight:800;color:#f9dfa0}
+.rent-match-slide-cta{min-height:58px;padding:12px 24px;border:2px solid #fff0ac;border-radius:99px;background:linear-gradient(110deg,#ffe78a,#efb82c);color:#071d3d;font-size:18px;font-weight:950;box-shadow:0 7px 18px #00152d70}
+.rent-match-slide-cta b{margin-inline-start:20px;font-size:24px}
+.rent-match-slide-art{position:relative;min-height:370px;height:100%;overflow:hidden;border:5px solid #efc34b;border-bottom:0;border-radius:48% 48% 0 0;background:linear-gradient(#72baf0 0%,#d9f0ff 58%,#318d55 59%,#0b653d 100%);box-shadow:0 8px 24px #001c3e55}
+.rent-match-sun{position:absolute;right:14%;top:9%;width:76px;height:76px;border-radius:50%;background:#ffe9a2;box-shadow:0 0 38px #fff6}
+.rent-match-skyline{position:absolute;inset:30% 0 0;display:flex;align-items:flex-end;justify-content:space-around;gap:5px;padding:0 4% 22%;opacity:.85}
+.rent-match-skyline i{width:17%;height:54%;background:linear-gradient(90deg,#1c4f7c,#c1e5f9 48%,#326b91);border:1px solid #ffffff99}
+.rent-match-skyline i:nth-child(2){height:83%;width:20%}.rent-match-skyline i:nth-child(3){height:67%}.rent-match-skyline i:nth-child(4){height:92%;width:18%}
+.rent-match-house{position:absolute;left:8%;bottom:12%;width:62%;height:46%;filter:drop-shadow(0 10px 10px #052b2c77)}
+.rent-match-roof{position:absolute;left:7%;top:0;width:86%;height:44%;background:linear-gradient(145deg,#f7e2a4,#d9a94c);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.rent-match-house-body{position:absolute;left:10%;right:10%;bottom:0;height:68%;border:5px solid #f4d27a;background:linear-gradient(110deg,#fff5d9,#d7e8ee);display:flex;justify-content:space-around;align-items:center}
+.rent-match-house-body span{width:22%;height:43%;border:3px solid #f4d27a;background:linear-gradient(135deg,#3b7294,#a9e2f4)}
+.rent-match-house-body b{position:absolute;bottom:0;left:41%;font-size:42px;color:#0c3d62}
+.rent-match-for-rent{position:absolute;right:5%;bottom:22%;padding:10px 14px;border:2px solid #ffe7a0;border-radius:8px;background:#06264d;color:#ffdb6d;font-size:clamp(12px,1.3vw,18px);font-weight:950;box-shadow:0 6px 12px #001c3e66}
+.rent-match-slide-leaves{position:absolute;left:7%;top:9%;font-size:44px;color:#f5cf62}
+.hero-slide-controls{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 12px;background:#f8fbff}
+.hero-slide-controls>button:not(.hero-slide-next){width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#9baabd}
+.hero-slide-controls>button.selected:not(.hero-slide-next){width:27px;border-radius:99px;background:#e6b83d}
+.hero-slide-next{margin-inline-start:10px;padding:7px 13px;border:1px solid #e3bf57;border-radius:99px;background:#fff;color:#08264c;font-size:11px;font-weight:900}
+@media(max-width:760px){
+ .topright .refresh-action{display:inline-flex!important;align-items:center;justify-content:center;min-height:38px;padding:7px 9px!important;font-size:11px!important;white-space:nowrap}
+ .topright .language-action,.topright .logout-action{display:none!important}
+ .rent-match-hero-slide{min-height:410px;padding:18px 12px 0;border-radius:0 0 18px 18px}
+ .rent-match-slide-inner{min-height:385px;grid-template-columns:1.08fr .92fr;gap:4px;align-items:center}
+ .rent-match-slide-copy h2{font-size:clamp(25px,7vw,36px);margin:14px 0 9px;letter-spacing:-.8px}
+ .rent-match-slide-kicker{font-size:8px;padding:7px 8px}
+ .rent-match-slide-copy p{font-size:11px;line-height:1.5;margin-bottom:10px}
+ .rent-match-slide-points{display:grid;gap:6px;margin:12px 0;font-size:9px}
+ .rent-match-slide-cta{min-height:45px;padding:8px 10px;font-size:11px;white-space:nowrap}
+ .rent-match-slide-cta b{margin-inline-start:5px;font-size:16px}
+ .rent-match-slide-art{min-height:315px;margin-inline-end:-8px;border-width:4px}
+ .rent-match-sun{width:48px;height:48px}
+ .rent-match-house{width:80%;left:2%;height:40%}
+ .rent-match-for-rent{right:2%;bottom:17%;padding:7px 6px;font-size:9px}
+ .rent-match-slide-leaves{font-size:28px}
+ .hero-slide-controls{padding:8px 5px}
+ .hero-slide-next{font-size:9px;padding:6px 9px}
+}
