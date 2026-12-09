@@ -515,3 +515,22 @@ footer{color:#7b8177}
 @media(prefers-reduced-motion:reduce){
  .property-card:hover{transform:none}
 }
+
+
+/* LOCKED PREMIUM REAL-ESTATE THEME — coordinated with APNA KAAM emerald/champagne brand. */
+:root{--rm-forest:#0b382b;--rm-emerald:#145b40;--rm-gold:#c9a66b;--rm-champagne:#ead8b8}
+body{background:linear-gradient(180deg,#f2f7f3,#fbfcfa 48%,#f1f6f2);color:#17382e}
+header{background:radial-gradient(circle at 90% 10%,rgba(201,166,107,.22),transparent 34%),linear-gradient(118deg,#092e24,#104b36 58%,#176247);border-bottom:1px solid rgba(201,166,107,.7);box-shadow:0 12px 30px rgba(8,43,31,.14)}
+.brand{letter-spacing:.2px;text-shadow:0 2px 14px #0002}
+nav button{border-color:rgba(234,216,184,.42);background:rgba(255,255,255,.1);color:#f5f2e9}
+nav button.active{background:linear-gradient(135deg,#f0dfbf,#c9a66b);color:#173d2d;border-color:#ead8b8}
+.panel,.card{border-color:#d9e6dc;box-shadow:0 8px 24px rgba(12,57,39,.07)}
+.primary{background:linear-gradient(135deg,#176b4b,#0d4b35);border:1px solid #c9a66b;color:#fff;box-shadow:0 5px 14px rgba(13,75,53,.18)}
+.secondary,.pill{background:#eaf3ec;color:#145b40;border:1px solid #d5e5d9}
+.price{color:#145b40}
+.search-intro{background:radial-gradient(circle at 95% 10%,rgba(201,166,107,.16),transparent 35%),linear-gradient(120deg,#e8f1e9,#fbfcfa);border-color:#d8e6dc}
+.search-intro .eyebrow{color:#9b773e}
+.search-intro h1{color:#104b36}
+input,select,textarea{border-color:#d5e3d9;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,166,107,.22);border-color:#c9a66b}
+.property-card:hover{box-shadow:0 12px 28px rgba(12,57,39,.13)}
