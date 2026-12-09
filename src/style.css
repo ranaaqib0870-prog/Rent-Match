@@ -237,3 +237,70 @@
 .rent-contact a{flex:1;text-align:center;text-decoration:none;padding:10px 8px;border-radius:10px;background:#eaf4ed;color:#176747;font-size:12px;font-weight:800}
 .rent-contact a:last-child{background:#e9f5ee;color:#147448}
 @media(max-width:650px){.rent-grid{grid-template-columns:1fr}.rent-filters{grid-template-columns:1fr}.rent-gallery,.rent-photo{height:145px}.posts-tabs button{padding:10px 11px;font-size:11px}.rent-card-body{padding:14px}}
+
+
+/* APNA KAAM premium home hero — scoped to the main marketplace page */
+.hero{
+  position:relative;isolation:isolate;min-height:360px;
+  padding:48px clamp(22px,7vw,104px);
+  grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr);
+  gap:34px;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 78% 44%,rgba(201,166,107,.22),transparent 31%),
+    radial-gradient(ellipse at 12% 100%,rgba(31,117,78,.52),transparent 38%),
+    linear-gradient(118deg,#092e24 0%,#104b36 54%,#176247 100%);
+  border-bottom:1px solid rgba(201,166,107,.58);
+  box-shadow:0 16px 38px rgba(8,43,31,.15)
+}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  opacity:.13;background-image:radial-gradient(#f1dfbd 1px,transparent 1px);
+  background-size:23px 23px;
+  mask-image:linear-gradient(90deg,transparent,#000 48%,transparent)
+}
+.hero:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:420px;height:420px;right:-170px;top:-240px;border-radius:50%;
+  border:1px solid rgba(234,216,184,.24);
+  box-shadow:0 0 0 32px rgba(234,216,184,.055),0 0 0 68px rgba(234,216,184,.035)
+}
+.hero>div:first-child{position:relative;z-index:1;max-width:680px}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:9px;color:#e4c995;
+  letter-spacing:1.7px;font-size:10px;font-weight:850
+}
+.hero .eyebrow:before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:#d7b675;box-shadow:0 0 0 5px rgba(215,182,117,.16)
+}
+.hero h1{
+  max-width:700px;color:#fff;font-size:clamp(27px,3.6vw,45px);
+  font-weight:850;line-height:1.75;letter-spacing:-.45px;
+  text-shadow:0 3px 20px rgba(0,0,0,.14)
+}
+.hero p{max-width:590px;color:#e0eee5;font-size:14px;line-height:2.05}
+.heroart{height:250px;position:relative;z-index:1;direction:ltr}
+.heroart:before,.heroart:after{
+  content:"";position:absolute;border:1px solid rgba(234,216,184,.32);
+  border-radius:50%;transform:rotate(-18deg)
+}
+.heroart:before{width:245px;height:245px;box-shadow:0 0 0 24px rgba(255,255,255,.035)}
+.heroart:after{width:190px;height:190px;border-style:dashed;border-color:rgba(234,216,184,.42)}
+.artcircle{
+  position:relative;z-index:1;width:154px;height:154px;
+  border:1px solid rgba(234,216,184,.78);border-radius:42px;
+  transform:rotate(-7deg);
+  background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.07));
+  box-shadow:0 22px 55px rgba(0,0,0,.22),inset 0 0 35px rgba(255,255,255,.09);
+  color:#f2dfb9;backdrop-filter:blur(8px)
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:0;padding:29px 20px 17px;gap:7px}
+  .hero h1{font-size:clamp(25px,7vw,35px);line-height:1.72;margin:12px 0 8px}
+  .hero p{font-size:12px;line-height:1.95;margin-bottom:8px}
+  .heroart{height:195px;margin-top:2px}
+  .heroart:before{width:190px;height:190px}
+  .heroart:after{width:148px;height:148px}
+  .artcircle{width:126px;height:126px;border-radius:34px;font-size:55px}
+}
+@media(max-width:380px){.hero{padding-inline:15px}.heroart{height:180px}}
