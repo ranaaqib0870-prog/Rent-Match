@@ -515,3 +515,92 @@ footer{color:#7b8177}
 @media(prefers-reduced-motion:reduce){
  .property-card:hover{transform:none}
 }
+
+
+
+/* APNA KAAM brand palette extended to standalone Rent Match.
+   Retains Rent Match property layout, photos, copy, navigation, and workflows. */
+:root{
+  --rm-green:#087f5b;
+  --rm-green-dark:#075b43;
+  --rm-green-mid:#315f91;
+  --rm-gold:#d6b46a;
+  --rm-gold-light:#f0dfb7;
+  --rm-ivory:#f5f7fa;
+  --rm-paper:#ffffff;
+  --rm-ink:#172b43;
+  --rm-muted:#66788d;
+  --rm-border:#dce4ed;
+  --rm-shadow:0 12px 34px rgba(16,39,68,.09);
+}
+html,#app{background:var(--rm-ivory)}
+body{background:var(--rm-ivory);color:var(--rm-ink)}
+#app{background:linear-gradient(180deg,#f5f7fa 0%,#edf2f8 100%)}
+header#appHeader{
+  background:linear-gradient(112deg,#102744 0%,#244f7d 62%,#087f5b 100%);
+  border-bottom:2px solid var(--rm-gold);
+  box-shadow:0 12px 30px rgba(16,39,68,.17)
+}
+#appHeader .brand{color:#fff}
+#appHeader p{color:#e6edf5}
+#appHeader nav button{color:#f8f5ed;background:#ffffff13;border-color:#f0dfb755}
+#appHeader nav button:hover{background:#d6b46a2b;border-color:var(--rm-gold)}
+#appHeader nav button.active{background:linear-gradient(135deg,#f5e8c9,#dfc17f);border-color:var(--rm-gold);color:#102744}
+#appHeader .language-label{color:#f5e8c9}
+#appHeader .language-label select{border-color:var(--rm-gold);background:#fff;color:#102744}
+#appHeader .back-to-apna{border-color:var(--rm-gold);color:#f5e8c9}
+#appHeader .back-to-apna:hover{background:#d6b46a2b}
+#appHeader .notification-bell{background:#fff;color:#102744;border-color:var(--rm-gold)}
+.rm-luxury-hero{background:#102744;box-shadow:0 22px 55px #10274424}
+.rm-hero-shade{
+  background:linear-gradient(90deg,rgba(12,31,55,.88) 0%,rgba(20,52,84,.68) 43%,rgba(8,70,58,.18) 100%),
+    linear-gradient(0deg,rgba(7,28,48,.42),transparent 45%)
+}
+.rm-hero-kicker,.rm-hero-caption span{color:#f0d89e}
+.rm-hero-kicker i{background:var(--rm-gold)}
+.rm-hero-copy h1 em{color:#f0d89e}
+.rm-hero-primary{border-color:var(--rm-gold);background:linear-gradient(135deg,#f1dfb5,#d6b46a);color:#142b43}
+.rm-hero-primary:hover{background:linear-gradient(135deg,#f8e9c9,#e0c17a)}
+.rm-hero-secondary{border-color:#d6b46a;background:linear-gradient(135deg,#087f5b,#075b43);color:#fff}
+.rm-hero-secondary:hover{background:#0b9569}
+.rm-hero-trust span{border-color:var(--rm-gold);color:#f0d89e}
+.panel,.card,.earning-panel,.earning-card,.auth-card{
+  background:#fff;border-color:var(--rm-border);box-shadow:var(--rm-shadow)
+}
+.panel h2,.earning-heading h2,.admin-reports h3,.payment-account h3,
+.results-heading h2{color:#102744}
+.search-panel{background:#fff;border-color:#dce4ed}
+label{color:#29435f}
+input,select,textarea{background:#fff;color:var(--rm-ink);border-color:#d5deea}
+input:focus,select:focus,textarea:focus{border-color:#315f91;box-shadow:0 0 0 3px #315f9128}
+button.primary,.primary,.btn.primary{background:linear-gradient(135deg,#087f5b,#075b43);color:#fff;border-color:#075b43}
+button.primary:hover,.primary:hover,.btn.primary:hover{background:#0b9569}
+button.secondary,.secondary,.btn.secondary{background:#f2e5c6;color:#102744;border-color:#d6b46a}
+.property-card .price{color:#087f5b}
+.property-tags .pill,.pill{background:#e9f4ee;color:#075b43;border-color:#cce5d8}
+.property-placeholder{background:linear-gradient(135deg,#edf2f8,#e5edf5);color:#55718e}
+.details-toggle{background:#f2e5c6;color:#102744;border-color:#d6b46a}
+.earning-panel{background:linear-gradient(145deg,#edf2f8,#fff);border-color:#d6b46a}
+.earning-heading .eyebrow,.earning-badge{color:#76572c;background:#f2e5c6}
+.earning-heading h2,.earning-card h3{color:#102744}
+.earning-card.featured-plan{border-color:#d6b46a;background:linear-gradient(145deg,#fffaf0,#fff)}
+.earning-card.agent-plan{border-color:#cce5d8;background:linear-gradient(145deg,#edf7f1,#fff)}
+.payment-account{background:#edf2f8;border-color:#c9d8e8;color:var(--rm-ink)}
+.payment-history-row,.payment-admin-row,.admin-report-row{background:#fff;border-color:#dce4ed}
+.payment-proof-link,.auth-links a{color:#087f5b}
+.agent-profile-panel,.agent-public-profile{background:#edf7f1;border-color:#cce5d8;color:#075b43}
+.agent-profile-panel h3{color:#102744}
+.verified-agent-badge{background:#e9f4ee!important;color:#075b43!important;border-color:#b9ddca}
+.empty,.notice{background:#f5f7fa;border-color:#d6b46a;color:#66788d}
+#postLimitStatus{background:#edf2f8;border-color:#c9d8e8;color:#29435f}
+.auth-gate{background:radial-gradient(ellipse at top,#e3edf7 0%,#f5f7fa 55%,#edf2f8 100%)}
+.auth-card{border-color:#dce4ed}
+.auth-logo{color:#102744}
+.auth-kicker{background:#f2e5c6;color:#76572c}
+.auth-card h1{color:#102744}
+.app-toast{background:#102744;border:1px solid var(--rm-gold)}
+:focus-visible{outline-color:#315f9180}
+@media(max-width:700px){
+  header#appHeader{background:linear-gradient(112deg,#102744 0%,#244f7d 65%,#087f5b 100%)}
+  .rm-hero-shade{background:linear-gradient(0deg,rgba(8,29,52,.95) 0%,rgba(18,49,80,.78) 43%,rgba(8,55,49,.16) 100%)}
+}
