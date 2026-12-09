@@ -304,3 +304,40 @@
   .artcircle{width:126px;height:126px;border-radius:34px;font-size:55px}
 }
 @media(max-width:380px){.hero{padding-inline:15px}.heroart{height:180px}}
+
+
+/* LOCKED APNA KAAM PREMIUM THEME — keep consistent across every app screen.
+   Change only when the owner explicitly requests a theme change. */
+:root{
+  --ak-forest:#0b382b;--ak-emerald:#145b40;--ak-green:#176b4b;
+  --ak-gold:#c9a66b;--ak-champagne:#ead8b8;--ak-ink:#17382e;
+  --ak-muted:#687d70;--ak-line:#d9e6dc;--ak-soft:#f3f8f4;
+}
+body{background:linear-gradient(180deg,#f3f8f4 0%,#f8faf8 42%,#f1f6f2 100%);color:var(--ak-ink)}
+.top{background:linear-gradient(110deg,var(--ak-forest),var(--ak-emerald));border-bottom:1px solid rgba(201,166,107,.72);box-shadow:0 8px 24px rgba(8,43,31,.12)}
+.logo{color:#fff}.logo span{background:linear-gradient(145deg,#f1dfbd,#c9a66b);color:#173c2d;box-shadow:0 4px 14px #0002}
+.nav{background:#103f30;border-bottom:1px solid rgba(201,166,107,.58);box-shadow:0 8px 20px rgba(8,43,31,.08)}
+.nav button{color:#d7e7dc}.nav button:hover,.nav button.selected{background:linear-gradient(135deg,#f0dfbf,#d0ad72);color:#173d2d;box-shadow:0 4px 12px #0002}
+.primary{background:linear-gradient(135deg,#176b4b,#0d4b35);border:1px solid #c9a66b;color:#fff;box-shadow:0 6px 16px rgba(13,75,53,.2)}
+.primary:hover{background:linear-gradient(135deg,#0e563b,#093c2b)}
+.outline{background:#fff;color:#145b40;border:1px solid #c9a66b}
+.ghost{background:#edf5ef;color:#145b40;border:1px solid #d8e6dc}
+.category,.panel,.job,.stats>div,.empty,.auth-layout,.auth-card,.provider-saved,.provider-note,.safety-review{
+  border-color:var(--ak-line);box-shadow:0 8px 24px rgba(12,57,39,.07)
+}
+.category{background:linear-gradient(155deg,#fff,#f7fbf8);color:#174a35}
+.category:hover{border-color:var(--ak-gold);box-shadow:0 10px 24px rgba(12,57,39,.12)}
+.category span{filter:drop-shadow(0 3px 4px rgba(15,70,48,.12))}
+.sectionhead h2,h2,.panel h3,.job h3{color:#164a35}
+.tag,.status.accepted,.status.completed,.earning-badge{background:#e9f3eb;color:#145b40;border:1px solid #d2e4d7}
+.formgrid input,.formgrid select,.formgrid textarea,.authform input,.payrow input,.payrow select{border-color:#d5e3d9;background:#fff}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus{border-color:var(--ak-gold);box-shadow:0 0 0 3px rgba(201,166,107,.18)}
+.wallet,.provider-summary>div,.provider-saved,.provider-note,.earning-panel{background:linear-gradient(145deg,#f4faf5,#fff);border-color:#d8e6dc}
+.wallet strong,.stats b,.provider-summary b{color:#145b40}
+.eyebrow,.earning-heading .eyebrow{color:#a17a3e}
+.foot{border-color:#dce7df;color:#87988d}
+.auth-welcome{background:radial-gradient(circle at 85% 15%,rgba(201,166,107,.22),transparent 36%),linear-gradient(145deg,#0b382b,#176b4b)}
+.auth-mark{border-color:rgba(234,216,184,.55);background:linear-gradient(145deg,rgba(234,216,184,.24),rgba(255,255,255,.06));color:#f1dfbd}
+.safety-otp{background:#eaf4ed;color:#145b40}
+.safety-success,.notice.good{background:#eaf5ed;color:#145b40;border:1px solid #cfe2d4}
+@media(max-width:760px){.nav{background:#103f30}.nav button.selected{background:linear-gradient(135deg,#f0dfbf,#d0ad72);color:#173d2d}}
