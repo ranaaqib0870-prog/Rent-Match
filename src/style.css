@@ -304,3 +304,113 @@
   .artcircle{width:126px;height:126px;border-radius:34px;font-size:55px}
 }
 @media(max-width:380px){.hero{padding-inline:15px}.heroart{height:180px}}
+
+
+/* APNA KAAM locked premium emerald + champagne theme.
+   Shared marketplace UI only; standalone Rent Match page keeps its own luxury stylesheet. */
+:root{
+  --ak-emerald-950:#082d23;
+  --ak-emerald-900:#0b3b2d;
+  --ak-emerald-800:#10513b;
+  --ak-emerald-700:#176747;
+  --ak-emerald-100:#e8f1eb;
+  --ak-gold:#c9a66b;
+  --ak-gold-soft:#ead8b8;
+  --ak-ivory:#fbfaf6;
+  --ak-ink:#18382d;
+}
+body{background:var(--ak-ivory);color:var(--ak-ink)}
+.app{background:linear-gradient(180deg,#f8f7f1 0%,#fbfaf6 42%,#f4f6f1 100%)}
+.top{
+  background:linear-gradient(105deg,var(--ak-emerald-950),var(--ak-emerald-800));
+  border-bottom:1px solid rgba(201,166,107,.72);
+  box-shadow:0 8px 24px rgba(8,45,35,.12)
+}
+.logo{color:#fff}
+.logo span{
+  color:var(--ak-gold-soft);
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+  border:1px solid rgba(234,216,184,.58);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.07)
+}
+.top .header-action,.topright .outline{
+  background:rgba(255,255,255,.1);color:#fff;
+  border:1px solid rgba(234,216,184,.42)
+}
+.top .header-action:hover{background:rgba(255,255,255,.18)}
+.nav{
+  background:#f7f6ef;border-bottom:1px solid rgba(201,166,107,.48);
+  box-shadow:0 5px 16px rgba(8,45,35,.055)
+}
+.nav button{color:#526c5e}
+.nav button.selected{
+  color:var(--ak-emerald-950);
+  background:linear-gradient(135deg,#f1e5cc,#e6d2aa);
+  box-shadow:inset 0 0 0 1px rgba(177,139,78,.55),0 3px 10px rgba(80,59,26,.08)
+}
+h2,.sectionhead h2{color:var(--ak-emerald-900)}
+.eyebrow{color:#a7834b}
+.primary,.auth-submit{
+  color:#142f25;
+  background:linear-gradient(135deg,#e8d4ad,#c9a66b);
+  border:1px solid #b99358;
+  box-shadow:0 6px 16px rgba(122,91,42,.18)
+}
+.primary:hover,.auth-submit:hover{background:linear-gradient(135deg,#f0dfbf,#d2b47e)}
+.outline{
+  color:var(--ak-emerald-800);background:#fffdf8;
+  border:1px solid #d7c49f
+}
+.ghost{background:#edf2ed;color:var(--ak-emerald-800);border:1px solid #dce6dd}
+.category,.panel,.job,.stats div,.empty,.guest-home-note{
+  background:#fffefa;border-color:#e5dcc9;
+  box-shadow:0 8px 24px rgba(29,55,41,.065)
+}
+.category{color:var(--ak-emerald-900)}
+.category:hover{border-color:var(--ak-gold);box-shadow:0 12px 26px rgba(104,78,37,.1)}
+.category small,.panel p,.job p{color:#718176}
+.formgrid input,.formgrid select,.formgrid textarea,.authform input,.payrow input,.payrow select,
+.rent-filters input,.rent-filters select{
+  background:#fffefa;border-color:#ded8c9;color:var(--ak-ink)
+}
+.formgrid input:focus,.formgrid select:focus,.formgrid textarea:focus{
+  border-color:var(--ak-gold);box-shadow:0 0 0 3px rgba(201,166,107,.2)
+}
+.tag,.status.accepted,.status.completed,.wallet,.provider-saved,.provider-note{
+  background:#edf3ed;color:var(--ak-emerald-800);border-color:#d9e4d9
+}
+.stats b,.wallet strong,.rent-price{color:var(--ak-emerald-800)}
+.foot{border-color:#e5dcc9;color:#8d958c}
+.tabs,.posts-tabs{background:#f0eee5}
+.tabs button.active,.posts-tabs button.active{
+  color:var(--ak-emerald-900);
+  background:linear-gradient(135deg,#f3e8d2,#e8d8b8);
+  box-shadow:inset 0 0 0 1px rgba(177,139,78,.35)
+}
+.auth-layout{border-color:#ddcfb5;box-shadow:0 18px 48px rgba(8,45,35,.1)}
+.auth-welcome,.modern-auth-aside{
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(201,166,107,.2),transparent 38%),
+    linear-gradient(135deg,var(--ak-emerald-950),var(--ak-emerald-700));
+  border-right:1px solid rgba(201,166,107,.45)
+}
+.auth-mark,.modern-brand-mark{
+  color:var(--ak-gold-soft);border-color:rgba(234,216,184,.5)
+}
+.social-login-card,.modern-auth-main .social-login-card{background:transparent}
+.social-login-card .auth-submit{color:#142f25}
+.notification-panel{border-color:#ddcfb5}
+.notification-item.unread{background:#f2f0e6}
+.notification-mark-all,.notification-item-title{color:var(--ak-emerald-800)}
+.signup-app-actions .signup-install-button{background:var(--ak-emerald-800);border-color:var(--ak-gold);color:#fff}
+.signup-app-actions button{border-color:#ddcfb5;background:#f7f4eb;color:var(--ak-emerald-800)}
+.safety-block,.safety-review{background:#fffefa;border-color:#e5dcc9}
+.safety-otp{background:#f1e7d3;color:var(--ak-emerald-900)}
+.safety-success,.notice.good{background:#edf3ed;color:var(--ak-emerald-800)}
+.rent-card{border-color:#e5dcc9}
+.rent-card-body h3{color:var(--ak-emerald-900)}
+.rent-status{background:#edf3ed;color:var(--ak-emerald-800)}
+@media(max-width:760px){
+  .top{background:linear-gradient(105deg,var(--ak-emerald-950),var(--ak-emerald-800))}
+  .nav{background:#f7f6ef}
+}
