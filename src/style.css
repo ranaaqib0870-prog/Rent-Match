@@ -725,3 +725,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .premium-business-banner>button{padding:8px 7px;font-size:8px}
 }
 @media(min-width:761px){.mobile-bottom-nav{display:none!important}}
+
+/* Final polish for the approved APNA KAAM reference */
+.logo-copy{display:grid;gap:1px;line-height:1.05}
+.logo-copy>b{font-size:inherit;letter-spacing:.4px}
+.logo-copy>small{font-size:10px;font-weight:650;font-style:italic;color:#f2f5ff;letter-spacing:.1px}
+.logo-mark{font-size:28px!important;color:#ffd45b!important;text-shadow:0 2px 7px #0007}
+.premium-reference-portrait{background:linear-gradient(145deg,#a9d7fa 0%,#e8f5ff 50%,#8bb9e5 100%)}
+.premium-reference-portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 54%,#064b37a6 100%);pointer-events:none;z-index:0}
+.premium-reference-person{display:none!important}
+.premium-provider-photo{position:relative;z-index:2;display:block;width:100%;height:100%;max-height:500px;object-fit:cover;object-position:top center;align-self:end;filter:drop-shadow(0 9px 12px #06244835)}
+.premium-reference-landmark{position:absolute;inset:0;z-index:0;display:flex;align-items:flex-end;justify-content:space-evenly;gap:5px;padding:0 3% 12%;opacity:.8;pointer-events:none}
+.premium-reference-landmark span{position:absolute;top:18%;left:48%;font-size:30px;color:#fff}
+.premium-reference-landmark i{display:block;width:15%;height:44%;background:linear-gradient(90deg,#497eaa,#d7edff 45%,#46759d);border:1px solid #fff9;box-shadow:0 0 15px #fff7}
+.premium-reference-landmark i:nth-of-type(2){height:61%;width:19%}
+.premium-reference-landmark i:nth-of-type(3){height:50%;width:13%}
+.premium-reference-script{z-index:3}
+@media(max-width:760px){
+ .logo-copy>small{font-size:7px}
+ .logo-mark{font-size:25px!important}
+ .premium-provider-photo{max-height:none;object-fit:cover;object-position:top center}
+ .premium-reference-landmark{padding-bottom:10%}
+}
